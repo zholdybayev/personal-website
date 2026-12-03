@@ -1,0 +1,39 @@
+%% Component diagram — server-side PHP application
+flowchart LR
+    subgraph Browser
+        html["HTML pages"]
+        css["style.css"]
+        js["theme.js · main.js<br/>(menu, theme, form validation)"]
+    end
+    subgraph InfinityFree["InfinityFree hosting (Apache + PHP 8.3)"]
+        ht[".htaccess<br/>HTTPS redirect · rewrite · deny app/"]
+        fc["index.php<br/>front controller + router"]
+        setup["setup.php<br/>one-time installer"]
+        subgraph app["app/ (not web-accessible)"]
+            boot["bootstrap.php<br/>config · errors · headers"]
+            i18n["lib/i18n.php"]
+            view["lib/view.php"]
+            http["lib/http.php"]
+            csrf["lib/csrf.php"]
+            auth["lib/auth.php"]
+            contact["lib/contact.php"]
+            db["lib/db.php (PDO)"]
+            content[("content/kk · ru · en .json")]
+            tpl["templates/layout + pages"]
+            cfg[("config.php<br/>secrets, phone")]
+        end
+        mysql[("MySQL<br/>users · messages · login_attempts")]
+    end
+    html -- "HTTPS request" --> ht --> fc
+    fc --> boot --> cfg
+    fc --> http
+    fc --> i18n --> content
+    fc --> view --> tpl
+    fc --> csrf
+    fc --> auth --> db
+    fc --> contact --> db
+    setup --> db
+    db --> mysql
+    view -- "HTML response" --> html
+    html --> css
+    html --> js

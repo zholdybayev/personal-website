@@ -82,33 +82,84 @@
         {
           "title": "Programming and software",
           "items": [
-            { "name": "Programming Principles I", "text": "The basics of programming: variables, conditions, loops, functions and simple data structures, used to solve small problems." },
-            { "name": "Programming Principles II", "text": "The next step after Programming Principles I: larger programs, working with files and modules, and building small applications." },
-            { "name": "Object-Oriented Programming", "text": "Classes and objects, encapsulation, inheritance and polymorphism, and how to organise a program around them." },
-            { "name": "Algorithms and Data Structures", "text": "Lists, stacks, queues, trees, hash tables and graphs; sorting and searching; measuring how fast an algorithm is (Big-O)." },
-            { "name": "Databases", "text": "The relational model, designing tables, writing SQL queries, normalisation and transactions." },
-            { "name": "Web Development", "text": "Building websites with HTML, CSS and JavaScript, responsive layouts, and how browsers talk to servers." },
-            { "name": "Software Engineering", "text": "How software is made in a team: requirements, design and UML, testing, and Agile planning." }
+            {
+              "name": "Programming Principles I",
+              "text": "The basics of programming: variables, conditions, loops, functions and simple data structures, used to solve small problems."
+            },
+            {
+              "name": "Programming Principles II",
+              "text": "The next step after Programming Principles I: larger programs, working with files and modules, and building small applications."
+            },
+            {
+              "name": "Object-Oriented Programming",
+              "text": "Classes and objects, encapsulation, inheritance and polymorphism, and how to organise a program around them."
+            },
+            {
+              "name": "Algorithms and Data Structures",
+              "text": "Lists, stacks, queues, trees, hash tables and graphs; sorting and searching; measuring how fast an algorithm is (Big-O)."
+            },
+            {
+              "name": "Databases",
+              "text": "The relational model, designing tables, writing SQL queries, normalisation and transactions."
+            },
+            {
+              "name": "Web Development",
+              "text": "Building websites with HTML, CSS and JavaScript, responsive layouts, and how browsers talk to servers."
+            },
+            {
+              "name": "Software Engineering",
+              "text": "How software is made in a team: requirements, design and UML, testing, and Agile planning."
+            }
           ]
         },
         {
           "title": "Mathematics and data",
           "items": [
-            { "name": "Calculus I", "text": "Limits, derivatives and their applications, and an introduction to integrals." },
-            { "name": "Calculus II", "text": "Methods of integration and their applications, sequences and series." },
-            { "name": "Linear Algebra for Engineers", "text": "Vectors, matrices, systems of linear equations, determinants, eigenvalues and eigenvectors, with engineering applications." },
-            { "name": "Discrete Structures", "text": "Logic, sets, relations, functions, combinatorics, graphs and proofs: the mathematics behind computer science." },
-            { "name": "Differential Equations", "text": "Ordinary differential equations of first and second order, systems of equations and their use in modelling." },
-            { "name": "Statistics", "text": "Describing data, probability, distributions, sampling, estimation and hypothesis testing." }
+            {
+              "name": "Calculus I",
+              "text": "Limits, derivatives and their applications, and an introduction to integrals."
+            },
+            {
+              "name": "Calculus II",
+              "text": "Methods of integration and their applications, sequences and series."
+            },
+            {
+              "name": "Linear Algebra for Engineers",
+              "text": "Vectors, matrices, systems of linear equations, determinants, eigenvalues and eigenvectors, with engineering applications."
+            },
+            {
+              "name": "Discrete Structures",
+              "text": "Logic, sets, relations, functions, combinatorics, graphs and proofs: the mathematics behind computer science."
+            },
+            {
+              "name": "Differential Equations",
+              "text": "Ordinary differential equations of first and second order, systems of equations and their use in modelling."
+            },
+            {
+              "name": "Statistics",
+              "text": "Describing data, probability, distributions, sampling, estimation and hypothesis testing."
+            }
           ]
         },
         {
           "title": "Computer systems and physics",
           "items": [
-            { "name": "Information and Communication Technology", "text": "How computers, networks and the internet work, data and information security basics, and everyday digital tools." },
-            { "name": "Computer Architecture", "text": "How a computer works inside: data representation, logic circuits, the processor, memory and instructions." },
-            { "name": "Physics I", "text": "Classical mechanics: motion, forces, work and energy, and momentum." },
-            { "name": "Foundations of Electrical Engineering", "text": "Electric circuits: Ohm's and Kirchhoff's laws and the analysis of DC and AC circuits." }
+            {
+              "name": "Information and Communication Technology",
+              "text": "How computers, networks and the internet work, data and information security basics, and everyday digital tools."
+            },
+            {
+              "name": "Computer Architecture",
+              "text": "How a computer works inside: data representation, logic circuits, the processor, memory and instructions."
+            },
+            {
+              "name": "Physics I",
+              "text": "Classical mechanics: motion, forces, work and energy, and momentum."
+            },
+            {
+              "name": "Foundations of Electrical Engineering",
+              "text": "Electric circuits: Ohm's and Kirchhoff's laws and the analysis of DC and AC circuits."
+            }
           ]
         }
       ]
@@ -130,7 +181,7 @@
           "link_text": "Source code on GitHub"
         },
         {
-          "name": "Ertegiler Alemi (World of Fairy Tales)",
+          "name": "Ертегілер әлемі (World of Fairy Tales)",
           "year": "2026",
           "role": "Web development",
           "text": "A children's website in Kazakh for ages 1 to 6 with audio fairy tales, games, speech exercises and accessibility settings.",
@@ -173,9 +224,21 @@
       "h1": "Plans",
       "intro": "Where I want to go next.",
       "items": [
-        { "when": "Now", "title": "Finish my bachelor's degree at KBTU", "text": "Computer Technology and Software." },
-        { "when": "Next", "title": "Work as a data analyst at an IT company", "text": "Statistics, Databases and Algorithms and Data Structures are the base for this goal; I want to build practical experience with real data." },
-        { "when": "Later", "title": "Move abroad", "text": "After gaining experience, I plan to continue my career abroad." }
+        {
+          "when": "Now",
+          "title": "Finish my bachelor's degree at KBTU",
+          "text": "Computer Technology and Software."
+        },
+        {
+          "when": "Next",
+          "title": "Work as a data analyst at an IT company",
+          "text": "Statistics, Databases and Algorithms and Data Structures are the base for this goal; I want to build practical experience with real data."
+        },
+        {
+          "when": "Later",
+          "title": "Move abroad",
+          "text": "After gaining experience, I plan to continue my career abroad."
+        }
       ]
     },
     "contact": {
@@ -185,8 +248,16 @@
       "intro": "The best way to reach me is Telegram or the form below.",
       "links_heading": "Links",
       "links": [
-        { "label": "Telegram", "url": "https://t.me/anuarzholdybaev", "text": "@anuarzholdybaev" },
-        { "label": "GitHub", "url": "https://github.com/zholdybayev", "text": "@zholdybayev" }
+        {
+          "label": "Telegram",
+          "url": "https://t.me/anuarzholdybaev",
+          "text": "@anuarzholdybaev"
+        },
+        {
+          "label": "GitHub",
+          "url": "https://github.com/zholdybayev",
+          "text": "@zholdybayev"
+        }
       ],
       "form_heading": "Send a message",
       "success": "Thank you! Your message has been sent."
@@ -208,7 +279,7 @@
           "paragraphs": [
             "Contact form: your name, email address, message, the page language, the date, and a one-way scrambled (hashed) form of your IP address used only to stop spam.",
             "Login: for failed login attempts, the username and a hashed IP address are kept for 24 hours to stop password guessing.",
-            "Cookies: a 'lang' cookie remembers your language for one year; a session cookie is used only on the form and login pages and is removed when you close the browser. Your light or dark theme choice is saved only in your own browser.",
+            "Cookies: a 'lang' cookie remembers your language for one year; a session cookie is used only on the contact, login and private pages and is removed when you close the browser. Your light or dark theme choice is saved only in your own browser.",
             "There are no analytics, no advertising, and no scripts or fonts from other websites."
           ]
         },
@@ -276,7 +347,7 @@
     "name": "Your name",
     "email": "Your email",
     "message": "Message",
-    "consent": "I agree that my name, email and message are stored to answer me, as described in the",
+    "consent": "I agree that my name, email and message are stored so that I can get an answer, as described in the {link}.",
     "consent_link": "privacy statement",
     "submit": "Send message",
     "errors_heading": "Please correct the following:",

@@ -1,0 +1,39 @@
+%% Sequence diagram — owner logs in and opens the inbox
+sequenceDiagram
+    autonumber
+    actor O as Owner
+    participant B as Browser
+    participant F as index.php (router)
+    participant C as csrf.php
+    participant A as auth.php
+    participant D as MySQL
+    O->>B: Opens /en/login
+    B->>F: GET /en/login
+    F->>C: create token in session
+    F-->>B: 200 login form (+ CSRF token, Set-Cookie AZSESS)
+    O->>B: Enters username + password
+    B->>F: POST /en/login (username, password, token)
+    F->>C: verify token
+    alt token invalid
+        F-->>B: 403 form expired
+    end
+    F->>A: attempt_login(username, password, ip_hash)
+    A->>D: COUNT failed attempts (15 min, ip_hash + username)
+    alt 5 or more failures
+        A-->>F: locked
+        F-->>B: 429 "Too many failed attempts"
+    else not locked
+        A->>D: SELECT user by username (prepared statement)
+        A->>A: password_verify(password, hash)
+        alt wrong password
+            A->>D: INSERT login_attempt
+            F-->>B: 401 "Wrong username or password"
+        else correct
+            A->>A: session_regenerate_id(true), store id + role
+            F-->>B: 303 redirect to /en/private
+            B->>F: GET /en/private
+            F->>A: require_login()
+            F->>D: SELECT messages (owner only)
+            F-->>B: 200 private area + inbox
+        end
+    end

@@ -1,0 +1,19 @@
+%% Sitemap — Anuar Zholdybayev personal website
+flowchart TD
+    root["/ (root)<br/>redirect by cookie → browser language → kk"]
+    root --> L["/{lang}/ — kk · ru · en"]
+    L --> home[Home]
+    home --> edu[Education]
+    home --> courses[Courses]
+    home --> projects[Projects]
+    home --> life[Hobbies and achievements]
+    home --> plans[Plans]
+    home --> contact["Contact + form"]
+    home --> privacy[Privacy]
+    home --> login[Log in]
+    login --> private["Private area<br/>(login required)"]
+    private --> inbox["Inbox<br/>(owner only)"]
+    private --> logout["Log out (POST)"]
+    contact -. "link" .-> privacy
+    classDef auth fill:#fde7e7,stroke:#b42318,color:#1a1a1a;
+    class private,inbox,logout auth;
