@@ -1,0 +1,312 @@
+{
+  "meta": {
+    "lang": "en",
+    "locale": "en_US",
+    "name": "English",
+    "short": "EN"
+  },
+  "site": {
+    "name": "Anuar Zholdybayev",
+    "role": "Computer Technology and Software student · KBTU",
+    "skip": "Skip to main content",
+    "menu": "Menu",
+    "nav_label": "Main navigation",
+    "lang_label": "Language",
+    "theme_toggle": "Switch light or dark theme",
+    "footer_rights": "© 2026 Anuar Zholdybayev. Text and photo: all rights reserved.",
+    "footer_privacy": "Privacy",
+    "footer_login": "Log in",
+    "footer_logout": "Log out",
+    "footer_private": "Private area",
+    "footer_source": "Source code"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "courses": "Courses",
+    "projects": "Projects",
+    "life": "Hobbies",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "pages": {
+    "home": {
+      "title": "Anuar Zholdybayev — student at KBTU",
+      "description": "Personal website of Anuar Zholdybayev, a third-year Computer Technology and Software student at KBTU in Almaty.",
+      "h1": "Hi, I'm Anuar Zholdybayev",
+      "lead": "I am a third-year student of Computer Technology and Software at Kazakh-British Technical University (KBTU) in Almaty. I am interested in data, web development and physics, and I am working towards a career as a data analyst.",
+      "text": "Here you can read about my education, the courses I have taken, my projects, my hobbies and my plans. The site is available in Kazakh, Russian and English.",
+      "photo_alt": "Portrait of Anuar Zholdybayev in a dark suit and tie on a white background",
+      "sections_heading": "On this site",
+      "sections": {
+        "education": "KBTU and School-lyceum No. 119",
+        "courses": "17 university courses with short descriptions",
+        "projects": "Websites I have built",
+        "life": "Hobbies and achievements",
+        "plans": "Where I want to go next",
+        "contact": "Telegram, GitHub and a contact form"
+      }
+    },
+    "education": {
+      "title": "Education — Anuar Zholdybayev",
+      "description": "Education of Anuar Zholdybayev: KBTU, Computer Technology and Software, and School-lyceum No. 119 in Almaty.",
+      "h1": "Education",
+      "intro": "My education from school to university.",
+      "items": [
+        {
+          "period": "2024 — now",
+          "title": "Kazakh-British Technical University (KBTU)",
+          "place": "Almaty",
+          "details": [
+            "Bachelor's programme: Computer Technology and Software",
+            "Year of study: 3rd"
+          ]
+        },
+        {
+          "period": "2013 — 2024",
+          "title": "School-lyceum No. 119",
+          "place": "Almaty",
+          "details": [
+            "General secondary education",
+            "Unified National Testing (UNT): 137 points out of 140"
+          ]
+        }
+      ]
+    },
+    "courses": {
+      "title": "Courses — Anuar Zholdybayev",
+      "description": "Courses Anuar Zholdybayev has taken at KBTU: programming, mathematics, data and computer systems.",
+      "h1": "Courses",
+      "intro": "Courses I have taken at KBTU, grouped by topic.",
+      "groups": [
+        {
+          "title": "Programming and software",
+          "items": [
+            { "name": "Programming Principles I", "text": "The basics of programming: variables, conditions, loops, functions and simple data structures, used to solve small problems." },
+            { "name": "Programming Principles II", "text": "The next step after Programming Principles I: larger programs, working with files and modules, and building small applications." },
+            { "name": "Object-Oriented Programming", "text": "Classes and objects, encapsulation, inheritance and polymorphism, and how to organise a program around them." },
+            { "name": "Algorithms and Data Structures", "text": "Lists, stacks, queues, trees, hash tables and graphs; sorting and searching; measuring how fast an algorithm is (Big-O)." },
+            { "name": "Databases", "text": "The relational model, designing tables, writing SQL queries, normalisation and transactions." },
+            { "name": "Web Development", "text": "Building websites with HTML, CSS and JavaScript, responsive layouts, and how browsers talk to servers." },
+            { "name": "Software Engineering", "text": "How software is made in a team: requirements, design and UML, testing, and Agile planning." }
+          ]
+        },
+        {
+          "title": "Mathematics and data",
+          "items": [
+            { "name": "Calculus I", "text": "Limits, derivatives and their applications, and an introduction to integrals." },
+            { "name": "Calculus II", "text": "Methods of integration and their applications, sequences and series." },
+            { "name": "Linear Algebra for Engineers", "text": "Vectors, matrices, systems of linear equations, determinants, eigenvalues and eigenvectors, with engineering applications." },
+            { "name": "Discrete Structures", "text": "Logic, sets, relations, functions, combinatorics, graphs and proofs: the mathematics behind computer science." },
+            { "name": "Differential Equations", "text": "Ordinary differential equations of first and second order, systems of equations and their use in modelling." },
+            { "name": "Statistics", "text": "Describing data, probability, distributions, sampling, estimation and hypothesis testing." }
+          ]
+        },
+        {
+          "title": "Computer systems and physics",
+          "items": [
+            { "name": "Information and Communication Technology", "text": "How computers, networks and the internet work, data and information security basics, and everyday digital tools." },
+            { "name": "Computer Architecture", "text": "How a computer works inside: data representation, logic circuits, the processor, memory and instructions." },
+            { "name": "Physics I", "text": "Classical mechanics: motion, forces, work and energy, and momentum." },
+            { "name": "Foundations of Electrical Engineering", "text": "Electric circuits: Ohm's and Kirchhoff's laws and the analysis of DC and AC circuits." }
+          ]
+        }
+      ]
+    },
+    "projects": {
+      "title": "Projects — Anuar Zholdybayev",
+      "description": "Projects of Anuar Zholdybayev: this trilingual personal website, a children's website in Kazakh and an earlier personal website.",
+      "h1": "Projects",
+      "intro": "Websites I have built. Links are shown only where they are safe to publish.",
+      "role_label": "Role",
+      "link_label": "Open",
+      "items": [
+        {
+          "name": "This personal website",
+          "year": "2026",
+          "role": "Requirements, design, development and testing (with an AI coding assistant)",
+          "text": "A website in Kazakh, Russian and English with a contact form and a secure login, built with PHP and MySQL and hosted on InfinityFree.",
+          "url": "https://github.com/zholdybayev/personal-website",
+          "link_text": "Source code on GitHub"
+        },
+        {
+          "name": "Ertegiler Alemi (World of Fairy Tales)",
+          "year": "2026",
+          "role": "Web development",
+          "text": "A children's website in Kazakh for ages 1 to 6 with audio fairy tales, games, speech exercises and accessibility settings.",
+          "url": "https://devwebsite1.github.io/ertegileralemi/",
+          "link_text": "Open the website"
+        },
+        {
+          "name": "Earlier personal website",
+          "year": "2021 — 2023",
+          "role": "Design and development",
+          "text": "A one-page website in Russian that presented my web development and video editing work.",
+          "url": "",
+          "link_text": ""
+        }
+      ]
+    },
+    "life": {
+      "title": "Hobbies and achievements — Anuar Zholdybayev",
+      "description": "Hobbies and achievements of Anuar Zholdybayev: physics and astronomy, the gym, UNT result and personal goals.",
+      "h1": "Hobbies and achievements",
+      "intro": "What I do outside my studies.",
+      "hobbies_heading": "Hobbies",
+      "hobbies": [
+        "Watching videos about physics and astronomy — I like learning how the universe works.",
+        "Going to the gym."
+      ],
+      "achievements_heading": "Achievements",
+      "achievements": [
+        "Unified National Testing (UNT): 137 points out of 140.",
+        "At 19, I bought my first car (Hyundai Elantra) with my own money."
+      ],
+      "activities_heading": "Outside university",
+      "activities": [
+        "Since 2021 I have been building websites and editing videos on my own."
+      ]
+    },
+    "plans": {
+      "title": "Plans — Anuar Zholdybayev",
+      "description": "Future plans of Anuar Zholdybayev: finishing the bachelor's degree at KBTU, working as a data analyst, then working abroad.",
+      "h1": "Plans",
+      "intro": "Where I want to go next.",
+      "items": [
+        { "when": "Now", "title": "Finish my bachelor's degree at KBTU", "text": "Computer Technology and Software." },
+        { "when": "Next", "title": "Work as a data analyst at an IT company", "text": "Statistics, Databases and Algorithms and Data Structures are the base for this goal; I want to build practical experience with real data." },
+        { "when": "Later", "title": "Move abroad", "text": "After gaining experience, I plan to continue my career abroad." }
+      ]
+    },
+    "contact": {
+      "title": "Contact — Anuar Zholdybayev",
+      "description": "How to contact Anuar Zholdybayev: Telegram, GitHub or the contact form.",
+      "h1": "Contact",
+      "intro": "The best way to reach me is Telegram or the form below.",
+      "links_heading": "Links",
+      "links": [
+        { "label": "Telegram", "url": "https://t.me/anuarzholdybaev", "text": "@anuarzholdybaev" },
+        { "label": "GitHub", "url": "https://github.com/zholdybayev", "text": "@zholdybayev" }
+      ],
+      "form_heading": "Send a message",
+      "success": "Thank you! Your message has been sent."
+    },
+    "privacy": {
+      "title": "Privacy — Anuar Zholdybayev",
+      "description": "Privacy statement of the personal website of Anuar Zholdybayev: what data is collected, why and for how long.",
+      "h1": "Privacy statement",
+      "updated": "Last updated: 4 December 2026",
+      "sections": [
+        {
+          "heading": "Who is responsible",
+          "paragraphs": [
+            "This website belongs to Anuar Zholdybayev. You can contact me through Telegram or the contact form."
+          ]
+        },
+        {
+          "heading": "What is collected",
+          "paragraphs": [
+            "Contact form: your name, email address, message, the page language, the date, and a one-way scrambled (hashed) form of your IP address used only to stop spam.",
+            "Login: for failed login attempts, the username and a hashed IP address are kept for 24 hours to stop password guessing.",
+            "Cookies: a 'lang' cookie remembers your language for one year; a session cookie is used only on the form and login pages and is removed when you close the browser. Your light or dark theme choice is saved only in your own browser.",
+            "There are no analytics, no advertising, and no scripts or fonts from other websites."
+          ]
+        },
+        {
+          "heading": "Why and for how long",
+          "paragraphs": [
+            "Messages are used only to answer you. They are deleted after I answer, and automatically after 180 days at the latest."
+          ]
+        },
+        {
+          "heading": "Who can see it",
+          "paragraphs": [
+            "Only I can read messages. The reviewer account for my course cannot see them. The hosting provider InfinityFree keeps technical server logs and may set its own security cookie."
+          ]
+        },
+        {
+          "heading": "Your rights",
+          "paragraphs": [
+            "You can ask me to show or delete your message at any time through Telegram or the contact form."
+          ]
+        },
+        {
+          "heading": "What is public on this site",
+          "paragraphs": [
+            "My name, photo, education, courses, projects, hobbies and plans are public by my choice. My phone number is shown only in the private area after login."
+          ]
+        }
+      ]
+    },
+    "login": {
+      "title": "Log in — Anuar Zholdybayev",
+      "description": "Login page for the private area of the website.",
+      "h1": "Log in",
+      "intro": "This area is for the site owner and the course reviewer. There is no public registration.",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Log in",
+      "error_invalid": "Wrong username or password.",
+      "error_locked": "Too many failed attempts. Please try again in 15 minutes.",
+      "logged_out": "You have logged out."
+    },
+    "private": {
+      "title": "Private area — Anuar Zholdybayev",
+      "description": "Private area of the website, available after login.",
+      "h1": "Private area",
+      "signed_in": "Signed in as {user} ({role}).",
+      "role_owner": "owner",
+      "role_reviewer": "reviewer",
+      "contact_heading": "Private contact details",
+      "phone_label": "Phone",
+      "inbox_heading": "Messages",
+      "inbox_empty": "There are no messages.",
+      "inbox_from": "From",
+      "inbox_email": "Email",
+      "inbox_date": "Sent",
+      "inbox_lang": "Language",
+      "inbox_delete": "Delete",
+      "inbox_deleted": "The message has been deleted.",
+      "inbox_retention": "Messages older than 180 days are deleted automatically.",
+      "inbox_owner_only": "The inbox is visible only to the owner.",
+      "logout": "Log out"
+    }
+  },
+  "form": {
+    "name": "Your name",
+    "email": "Your email",
+    "message": "Message",
+    "consent": "I agree that my name, email and message are stored to answer me, as described in the",
+    "consent_link": "privacy statement",
+    "submit": "Send message",
+    "errors_heading": "Please correct the following:",
+    "required": "This field is required.",
+    "invalid_email": "Enter a valid email address, for example name@example.com.",
+    "too_long": "This text is too long (maximum {max} characters).",
+    "too_short": "This text is too short (minimum {min} characters).",
+    "consent_required": "Please confirm that you agree with the privacy statement.",
+    "rate_limited": "You have sent several messages in a short time. Please try again in 10 minutes.",
+    "error_generic": "Sorry, the message could not be sent right now. Please try again later or write to me on Telegram.",
+    "error_csrf": "The form has expired. Please reload the page and try again."
+  },
+  "errors": {
+    "404": {
+      "title": "Page not found — Anuar Zholdybayev",
+      "h1": "Page not found",
+      "text": "This page does not exist or has been moved.",
+      "home": "Go to the home page"
+    },
+    "403": {
+      "title": "Access denied — Anuar Zholdybayev",
+      "h1": "Access denied",
+      "text": "You do not have permission to open this page.",
+      "home": "Go to the home page"
+    },
+    "500": {
+      "title": "Something went wrong — Anuar Zholdybayev",
+      "h1": "Something went wrong",
+      "text": "There was an error on the server. Please try again later.",
+      "home": "Go to the home page"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+# secrets and local data — never commit
+public/app/config.php
+public/app/data/
+*.sqlite
+# local tooling
+__pycache__/
+tests/output/
+.DS_Store
