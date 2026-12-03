@@ -1,7 +1,7 @@
 Thanks. Next task: TESTING. Write the automated test suite `tests/run_tests.py` for the site you built. Context:
 
 - Acceptance criteria AC-01..AC-15 and NFR-01..NFR-09 are in docs/01-requirements.md. Every test must name the AC/NFR it verifies.
-- The kk.json and ru.json files now exist in public/app/content/ with the same keys as en.json. The `form.consent` string now contains a `{link}` placeholder where the privacy link must appear (word order differs in Kazakh). Update the contact template so the link is inserted at `{link}` (escape the text parts and the link text).
+- The kk.json and ru.json files now exist in public/app/content/ with the same keys as en.json (Kazakh and Russian drafts; the student reviews the translations before launch).
 - Tools available offline: Python 3.13 with `playwright` (Chromium only; Firefox and WebKit are NOT installed), `requests` may not be installed — use `urllib.request` or Playwright's `request` context. PHP 8.3 CLI with pdo_sqlite. No network installs are possible.
 
 Requirements for the test runner:
@@ -31,7 +31,7 @@ Requirements for the test runner:
    - T-22 NFR-07 JSON key parity across kk/ru/en and `php -l` clean on every PHP file.
    - T-23 NFR-08 With a broken database DSN (second server instance): public pages still return 200 and a contact POST shows `form.error_generic` with no SQL text in the HTML.
    - T-24 NFR-09 `Content-Type` has charset=utf-8, `<meta charset="utf-8">`, and the Kazakh page text contains ә ғ қ ң ө ұ ү і.
-3. Save full-page screenshots of every page in kk at 1280 px and en at 375 px into `docs/images/screens/` (PNG).
+3. Save full-page screenshots of every page in kk at 1280 px and en at 375 px into `docs/images/screens/` (PNG). Emulate `prefers-reduced-motion: reduce` for screenshots so the fade-in animation does not make them look faded.
 4. Write results to `docs/testing/results.json` and a Markdown table `docs/testing/results.md` (ID, verifies, description, result PASS/FAIL, evidence/details). Exit code 1 if any test fails.
 5. Run it. Do NOT weaken a requirement to make a test pass. If a test fails because of a real bug in the site, do NOT fix the site yet — report the failing tests and the reason so the student can see the defect first.
 

@@ -1,0 +1,264 @@
+{
+  "generated_at": "2026-12-03T21:32:36+00:00",
+  "environment": {
+    "Python": "3.13.18",
+    "PHP": "8.3.6",
+    "OS": "Linux",
+    "Chromium": "158.0.8127.88"
+  },
+  "summary": {
+    "total": 28,
+    "passed": 28,
+    "failed": 0
+  },
+  "tests": [
+    {
+      "id": "T-01",
+      "verifies": "AC-01",
+      "description": "Home page in kk/ru/en shows the name, a photo with alt text, the introduction and links to all 6 sections",
+      "result": "PASS",
+      "details": "kk: h1 'Сәлем, мен — Ануар Жолдыбаев', alt 68 chars, 6/6 section links; ru: h1 'Привет, я Ануар Жолдыбаев', alt 67 chars, 6/6 section links; en: h1 'Hi, I'm Anuar Zholdybayev', alt 74 chars, 6/6 section links",
+      "seconds": 0.25
+    },
+    {
+      "id": "T-02",
+      "verifies": "AC-02",
+      "description": "Language switcher opens the same page in the chosen language (en→kk and ru→en on Courses)",
+      "result": "PASS",
+      "details": "en→kk: /kk/courses, lang=kk, h1 'Пәндер'; ru→en: /en/courses, lang=en, h1 'Courses'",
+      "seconds": 0.28
+    },
+    {
+      "id": "T-03",
+      "verifies": "AC-03",
+      "description": "Root / redirects by lang cookie, then browser language, then Kazakh",
+      "result": "PASS",
+      "details": "Accept-Language ru: 302 → /ru/; cookie lang=en (+ Accept-Language ru): 302 → /en/; no cookie, no Accept-Language: 302 → /kk/; after visiting /en/courses (Accept-Language ru): → /en/",
+      "seconds": 0.02
+    },
+    {
+      "id": "T-04",
+      "verifies": "AC-04",
+      "description": "Education shows KBTU (programme and year), School-lyceum No. 119, 2013 — 2024 and the UNT score 137 in every language",
+      "result": "PASS",
+      "details": "kk: 2 entries with all details, periods ['2024 — қазір', '2013 — 2024'], 137 present; ru: 2 entries with all details, periods ['2024 — сейчас', '2013 — 2024'], 137 present; en: 2 entries with all details, periods ['2024 — now', '2013 — 2024'], 137 present",
+      "seconds": 0.01
+    },
+    {
+      "id": "T-05",
+      "verifies": "AC-05",
+      "description": "Courses shows all 17 courses with name and description in every language",
+      "result": "PASS",
+      "details": "kk: 17/17 courses with descriptions; ru: 17/17 courses with descriptions; en: 17/17 courses with descriptions",
+      "seconds": 0.15
+    },
+    {
+      "id": "T-06",
+      "verifies": "AC-06, NFR-01",
+      "description": "No horizontal scrolling at 375×812 and 1280×800 on every public page; at 375 px the Menu button opens and closes the navigation",
+      "result": "PASS",
+      "details": "54 page views (9 pages × 3 languages × 2 widths) without horizontal scroll; menu toggles aria-expanded false→true→false and nav hidden→visible→hidden at 375 px",
+      "seconds": 4.32
+    },
+    {
+      "id": "T-07",
+      "verifies": "AC-07",
+      "description": "Empty or invalid contact form: messages in the page language (with JavaScript), HTTP 422 for a direct POST (without JavaScript); nothing stored",
+      "result": "PASS",
+      "details": "kk: JS messages in kk; kk: POST empty → 422, invalid → 422; ru: JS messages in ru; ru: POST empty → 422, invalid → 422; en: JS messages in en; en: POST empty → 422, invalid → 422; rows 0 → 0",
+      "seconds": 1.53
+    },
+    {
+      "id": "T-08",
+      "verifies": "AC-08, NFR-04",
+      "description": "A valid message (browser, Russian page) shows the success message and adds exactly one row; the IP is stored only as a hash",
+      "result": "PASS",
+      "details": "status box 'Спасибо! Ваше сообщение отправлено.'; 1 row, lang=ru, ip_hash = 64 hex characters, no raw IP",
+      "seconds": 0.24
+    },
+    {
+      "id": "T-09",
+      "verifies": "AC-09",
+      "description": "Honeypot filled → nothing stored; the fourth valid message within 10 minutes → rate-limit message, nothing stored",
+      "result": "PASS",
+      "details": "honeypot → 303 fake success, 0 rows; 3 valid → [303, 303, 303]; 4th → HTTP 429 with form.rate_limited, rows stay 3",
+      "seconds": 0.01
+    },
+    {
+      "id": "T-10",
+      "verifies": "AC-10",
+      "description": "Wrong password → generic error; after 5 failures the correct password is rejected with the lock message",
+      "result": "PASS",
+      "details": "wrong password → HTTP 422 'Wrong username or password.'; unknown user → same text; after 5 failures correct password → HTTP 429 'Too many failed attempts. Please try again in 15 minutes.'",
+      "seconds": 0.32
+    },
+    {
+      "id": "T-11",
+      "verifies": "AC-11",
+      "description": "Owner login shows the phone and the inbox; deleting a message removes it",
+      "result": "PASS",
+      "details": "owner sees phone and inbox (HTML in the message escaped); delete → 303 ?deleted=1, row removed, inbox empty",
+      "seconds": 0.07
+    },
+    {
+      "id": "T-12",
+      "verifies": "AC-12, NFR-04",
+      "description": "Anonymous GET /{lang}/private → 303 to the login page; the response contains no private data",
+      "result": "PASS",
+      "details": "kk: 303 → /kk/login, body 0 bytes without phone; ru: 303 → /ru/login, body 0 bytes without phone; en: 303 → /en/login, body 0 bytes without phone; phone absent from all 27 public pages",
+      "seconds": 0.15
+    },
+    {
+      "id": "T-13",
+      "verifies": "AC-13",
+      "description": "Reviewer sees the phone but no inbox; POST /en/private/delete → 403 and nothing is deleted",
+      "result": "PASS",
+      "details": "reviewer sees phone and 'inbox_owner_only'; delete → HTTP 403 'Access denied'; row kept",
+      "seconds": 0.08
+    },
+    {
+      "id": "T-14",
+      "verifies": "AC-14",
+      "description": "Privacy page is linked in the footer and next to the form; all its sections are shown in every language",
+      "result": "PASS",
+      "details": "kk: footer + form links, 6 sections; ru: footer + form links, 6 sections; en: footer + form links, 6 sections; footer privacy link on all 27 public pages",
+      "seconds": 0.61
+    },
+    {
+      "id": "T-15",
+      "verifies": "AC-15, FR-12",
+      "description": "Unknown page → 404 in the current language with a link home; unknown language → 404 in English",
+      "result": "PASS",
+      "details": "/en/unknown-page → 404 (en); /xx/ → 404 (en); /xx/courses → 404 (en); /kk/unknown-page → 404 (kk)",
+      "seconds": 0.02
+    },
+    {
+      "id": "T-16",
+      "verifies": "NFR-02",
+      "description": "Every navigation link on every page returns 200; the current item has aria-current=\"page\"",
+      "result": "PASS",
+      "details": "27 pages × 7 nav links, 21 distinct links all 200; exactly the current item has aria-current=page (none on privacy/login)",
+      "seconds": 0.14
+    },
+    {
+      "id": "T-17",
+      "verifies": "NFR-04, NFR-02",
+      "description": "Every internal link and asset on every page returns 200; no request goes to another origin",
+      "result": "PASS",
+      "details": "28 pages, 35 distinct internal URLs all 200; 0 requests to other origins (external links only, not loaded: 4)",
+      "seconds": 1.05
+    },
+    {
+      "id": "T-18",
+      "verifies": "NFR-03",
+      "description": "Accessibility on every page: html lang, one h1, alt texts, labels, skip link first in Tab order, landmarks, contrast ≥ 4.5:1 in light and dark theme",
+      "result": "PASS",
+      "details": "66 page views (11 pages × 3 languages × 2 themes); 2100 text elements, lowest contrast light 6.92:1, dark 7.79:1; one h1, alt, labels (honeypot excluded: aria-hidden), landmarks, Tab → skip link on every page",
+      "seconds": 3.92
+    },
+    {
+      "id": "T-19",
+      "verifies": "NFR-05",
+      "description": "Security headers on every response; app/ files are not served; session cookie HttpOnly + SameSite=Lax (+ Secure, HSTS over HTTPS)",
+      "result": "PASS",
+      "details": "8 responses with CSP (frame-ancestors 'none'), nosniff, Referrer-Policy, Permissions-Policy; app/ files (json, config.php, code, traversal) → 404 without content; session cookie: path=/; HttpOnly; SameSite=Lax; over HTTPS: + Secure, HSTS; static check: .htaccess HTTPS redirect and app/.htaccess deny all present (Apache not run)",
+      "seconds": 0.15
+    },
+    {
+      "id": "T-20",
+      "verifies": "NFR-05",
+      "description": "POSTs without a valid CSRF token are rejected and change nothing (contact, login, delete, logout)",
+      "result": "PASS",
+      "details": "contact → 403 form.error_csrf, rows unchanged; login → 403, no session; delete → 403, row kept; logout → 403, still logged in",
+      "seconds": 0.1
+    },
+    {
+      "id": "T-21",
+      "verifies": "NFR-06",
+      "description": "Home page transfer size < 300 KB (desktop and phone); CSS + JS < 30 KB",
+      "result": "PASS",
+      "details": "1280×800 @1x: 5 requests, 28.3 KB, CSS+JS 16.1 KB; 375×812 @3x: 5 requests, 39.2 KB, CSS+JS 16.1 KB; all CSS+JS files on disk 16.1 KB",
+      "seconds": 0.78
+    },
+    {
+      "id": "T-22",
+      "verifies": "NFR-07",
+      "description": "kk/ru/en JSON files have identical keys (and the same {placeholders}); php -l is clean and every PHP file declares strict_types",
+      "result": "PASS",
+      "details": "229 key paths identical in kk/ru/en, placeholders match; php -l clean and strict_types in 25 PHP files",
+      "seconds": 0.4
+    },
+    {
+      "id": "T-23",
+      "verifies": "NFR-08",
+      "description": "With a broken database: public pages still work; a contact POST shows form.error_generic without SQL details; the error is logged",
+      "result": "PASS",
+      "details": "27/27 public pages 200; en contact POST → HTTP 503 with form.error_generic, no SQL text; kk contact POST → HTTP 503 with form.error_generic, no SQL text; login POST → HTTP 500 500 page, no SQL text; PDOException written to the server log",
+      "seconds": 0.49
+    },
+    {
+      "id": "T-24",
+      "verifies": "NFR-09",
+      "description": "UTF-8 everywhere (Content-Type charset, <meta charset>), correct html lang, Kazakh letters ә ғ қ ң ө ұ ү і shown",
+      "result": "PASS",
+      "details": "27 pages: Content-Type charset=utf-8, <meta charset=\"utf-8\">, correct html lang; kk pages letters: ә×111, ғ×103, қ×260, ң×55, ө×39, ұ×68, ү×19, і×367",
+      "seconds": 0.14
+    },
+    {
+      "id": "T-25",
+      "verifies": "NFR-05",
+      "description": "setup.php refuses a missing or wrong token, locks itself once accounts exist, and passwords are stored as bcrypt hashes",
+      "result": "PASS",
+      "details": "no/wrong/correct token → 403 without form; 2 users (owner, reviewer), bcrypt $2y$ hashes",
+      "seconds": 0.01
+    },
+    {
+      "id": "T-26",
+      "verifies": "FR-10",
+      "description": "Logout (POST + CSRF) ends the session; GET /logout and registration pages do not exist",
+      "result": "PASS",
+      "details": "logout → 303 /en/login?out=1, cookie deleted, private area closed; GET /en/logout, /en/register → 404",
+      "seconds": 0.08
+    },
+    {
+      "id": "T-27",
+      "verifies": "FR-13, NFR-03, NFR-01",
+      "description": "Theme follows the system, the button switches and remembers it; fade-in is off with reduced motion; without JavaScript the menu stays visible",
+      "result": "PASS",
+      "details": "light rgb(255, 255, 255) ↔ dark rgb(18, 19, 22) by button, remembered across pages; dark system setting followed; main animation 'fade-in', 'none' with reduced motion; no-JS 375 px: nav visible, buttons hidden",
+      "seconds": 0.42
+    },
+    {
+      "id": "T-28",
+      "verifies": "NFR-04",
+      "description": "Retention: messages older than 180 days are deleted when the owner opens the inbox; failed-login records older than 24 hours are deleted on the next login attempt",
+      "result": "PASS",
+      "details": "2020 message deleted when the owner opened the inbox, recent message kept; 2020 failed-login record deleted on the next attempt, new attempt stored",
+      "seconds": 0.13
+    }
+  ],
+  "screenshots": [
+    "docs/images/screens/kk-1280-home.png",
+    "docs/images/screens/kk-1280-education.png",
+    "docs/images/screens/kk-1280-courses.png",
+    "docs/images/screens/kk-1280-projects.png",
+    "docs/images/screens/kk-1280-life.png",
+    "docs/images/screens/kk-1280-plans.png",
+    "docs/images/screens/kk-1280-contact.png",
+    "docs/images/screens/kk-1280-privacy.png",
+    "docs/images/screens/kk-1280-login.png",
+    "docs/images/screens/kk-1280-404.png",
+    "docs/images/screens/kk-1280-private.png",
+    "docs/images/screens/en-375-home.png",
+    "docs/images/screens/en-375-education.png",
+    "docs/images/screens/en-375-courses.png",
+    "docs/images/screens/en-375-projects.png",
+    "docs/images/screens/en-375-life.png",
+    "docs/images/screens/en-375-plans.png",
+    "docs/images/screens/en-375-contact.png",
+    "docs/images/screens/en-375-privacy.png",
+    "docs/images/screens/en-375-login.png",
+    "docs/images/screens/en-375-404.png",
+    "docs/images/screens/en-375-private.png"
+  ]
+}
