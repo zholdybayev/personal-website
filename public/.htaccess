@@ -1,0 +1,37 @@
+# Web root rules for Apache (InfinityFree). PHP sends the security headers itself (app/bootstrap.php).
+
+AddDefaultCharset UTF-8
+Options -Indexes
+DirectoryIndex index.php
+
+# Error pages Apache produces itself are drawn by index.php (it reads REDIRECT_STATUS).
+# 500 uses plain text so a broken PHP setup cannot cause an error loop.
+ErrorDocument 403 /index.php
+ErrorDocument 404 /index.php
+ErrorDocument 500 "Server error. Please try again later."
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. HTTPS only. InfinityFree ends HTTPS at a proxy, so also trust X-Forwarded-Proto.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 2. Dotfiles (.env, .git, ...) are forbidden. .well-known stays open for certificates.
+    RewriteRule (^|/)\.(?!well-known/) - [F]
+
+    # 3. Private folder app/ is answered by index.php with a 404, so it looks like it does not exist.
+    RewriteRule ^app(/|$) index.php [L]
+
+    # 4. Front controller: everything that is not a real file goes to index.php.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# Small extra protection for static files (CSS, JS, images) that PHP never touches.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -1,0 +1,655 @@
+/* ==========================================================================
+   Personal website — one stylesheet, light and dark theme, no framework.
+   Colours are CSS custom properties; text contrast is at least 4.5:1.
+   ========================================================================== */
+
+/* ---------- Colours: light theme (default) ---------- */
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f4f4f6;
+  --text: #1b1b1f;
+  --muted: #55555e;
+  --accent: #0a58b0;
+  --on-accent: #ffffff;
+  --border: #e2e2e7;
+  --field-border: #74747d;
+  --error: #b3261e;
+  --success: #1e6b34;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+}
+
+/* ---------- Dark theme: chosen with the button ... ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121316;
+  --surface: #1c1d21;
+  --text: #e8e8ec;
+  --muted: #a7a7b1;
+  --accent: #8ab8ff;
+  --on-accent: #0d0e10;
+  --border: #2e2f35;
+  --field-border: #8b8c95;
+  --error: #ff8f86;
+  --success: #7dd394;
+}
+
+/* ... or by the system setting when no choice was saved */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #121316;
+    --surface: #1c1d21;
+    --text: #e8e8ec;
+    --muted: #a7a7b1;
+    --accent: #8ab8ff;
+    --on-accent: #0d0e10;
+    --border: #2e2f35;
+    --field-border: #8b8c95;
+    --error: #ff8f86;
+    --success: #7dd394;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 1.6em 0 0.5em;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-top: 0.5rem;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+h3 {
+  font-size: 1.05rem;
+}
+
+p,
+ul,
+ol,
+dl {
+  margin: 0 0 1rem;
+}
+
+ul,
+ol {
+  padding-left: 1.25rem;
+}
+
+li + li {
+  margin-top: 0.35rem;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+code {
+  font-size: 0.95em;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.lead {
+  font-size: 1.125rem;
+}
+
+.meta,
+.muted {
+  color: var(--muted);
+}
+
+.meta {
+  font-size: 0.95rem;
+  margin-bottom: 0.25rem;
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0.75rem;
+  z-index: 10;
+  padding: 0.5rem 0.9rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 0 0 6px 6px;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2rem;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 0.75rem;
+}
+
+.site-name {
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-role {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lang-switch ul,
+.site-nav ul,
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lang-switch ul {
+  gap: 0.25rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.lang-switch li + li,
+.site-nav li + li,
+.footer-links li + li {
+  margin-top: 0;
+}
+
+.lang-switch a {
+  text-decoration: none;
+}
+
+.lang-switch a[aria-current="true"] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* Buttons that need JavaScript are hidden until theme.js adds the "js" class */
+.theme-toggle,
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+}
+
+.js .theme-toggle {
+  display: inline-flex;
+}
+
+.menu-toggle {
+  padding: 0.4rem 0.9rem;
+  font-weight: 600;
+}
+
+.site-nav {
+  flex-basis: 100%;
+}
+
+.site-nav ul {
+  gap: 0.25rem 1.25rem;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+/* Mobile: the main menu folds behind the "Menu" button (only when JavaScript works) */
+@media (max-width: 759.98px) {
+  .js .menu-toggle {
+    display: inline-flex;
+  }
+
+  .js .site-nav:not(.is-open) {
+    display: none;
+  }
+
+  .site-nav ul {
+    flex-direction: column;
+  }
+
+  .site-nav a {
+    padding: 0.5rem 0;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+}
+
+/* ---------- Main content ---------- */
+main {
+  animation: fade-in 0.35s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Home: photo above the text on phones, beside it on wider screens */
+.intro {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.portrait img {
+  display: block;
+  width: 200px;
+  border-radius: 8px;
+}
+
+.intro-text h1 {
+  margin-top: 0;
+}
+
+@media (min-width: 760px) {
+  .intro {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  .portrait img {
+    width: 220px;
+  }
+}
+
+.section-list {
+  list-style: none;
+  padding: 0;
+}
+
+.section-list li + li {
+  margin-top: 0.75rem;
+}
+
+.section-list a {
+  font-weight: 600;
+}
+
+.section-list .muted {
+  display: block;
+}
+
+/* Lists of entries (education, projects, courses, plans) */
+.entry {
+  border-top: 1px solid var(--border);
+  padding-top: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.entry h2 {
+  margin-top: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.course-list,
+.timeline,
+.inbox,
+.link-list {
+  list-style: none;
+  padding: 0;
+}
+
+.course-list li + li {
+  margin-top: 1rem;
+}
+
+.course-list h3 {
+  margin: 0;
+}
+
+.course-list p {
+  margin: 0.15rem 0 0;
+}
+
+.timeline li {
+  border-left: 3px solid var(--accent);
+  padding: 0.1rem 0 0.1rem 1rem;
+}
+
+.timeline li + li {
+  margin-top: 1.5rem;
+}
+
+.timeline h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.timeline p:last-child {
+  margin-bottom: 0;
+}
+
+.link-label {
+  display: inline-block;
+  min-width: 6rem;
+  color: var(--muted);
+}
+
+/* ---------- Notices and errors ---------- */
+.notice {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--accent);
+  background: var(--surface);
+}
+
+.notice-success {
+  border-left-color: var(--success);
+}
+
+.notice-error {
+  border-left-color: var(--error);
+}
+
+.notice ul {
+  margin: 0;
+}
+
+.error-summary h3 {
+  margin: 0 0 0.4rem;
+}
+
+.error-summary a {
+  color: var(--error);
+  font-weight: 600;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Forms ---------- */
+.form {
+  max-width: 34rem;
+}
+
+.form-narrow {
+  max-width: 22rem;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--field-border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+[aria-invalid="true"] {
+  border-color: var(--error);
+  border-width: 2px;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+
+.check input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.3rem 0 0;
+  accent-color: var(--accent);
+}
+
+.check label {
+  margin: 0;
+  font-weight: 400;
+}
+
+.field-error {
+  margin: 0.35rem 0 0;
+  color: var(--error);
+  font-weight: 600;
+}
+
+fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+legend {
+  padding: 0 0.35rem;
+  font-weight: 700;
+}
+
+/* Honeypot: off screen, not display:none (some bots skip hidden fields) */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  filter: brightness(1.1);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* A button that looks like a link (log out in the footer) */
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.inline-form {
+  display: inline;
+}
+
+/* ---------- Private area ---------- */
+.details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0;
+}
+
+.message-body {
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  margin-top: 3rem;
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links {
+  gap: 0.25rem 1.25rem;
+}
+
+/* ---------- Less motion when the visitor asks for it ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
