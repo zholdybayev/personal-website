@@ -49,7 +49,7 @@ $phone = config('private_phone');
         <dd><?= e(language_name($message['lang'])) ?></dd>
       </dl>
       <p class="message-body"><?= e($message['body']) ?></p>
-      <form method="post" action="<?= e(page_url($lang, 'private/delete')) ?>">
+      <form method="post" action="<?= e(page_url($lang, 'private/delete')) ?>" data-confirm="<?= e(t('pages.private.inbox_confirm')) ?>">
         <?= csrf_field() ?>
         <input type="hidden" name="id" value="<?= (int) $message['id'] ?>">
         <button type="submit" class="button button-secondary" aria-describedby="message-<?= (int) $message['id'] ?>-from"><?= e(t('pages.private.inbox_delete')) ?></button>

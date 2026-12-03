@@ -337,6 +337,7 @@
       "inbox_date": "Sent",
       "inbox_lang": "Language",
       "inbox_delete": "Delete",
+      "inbox_confirm": "Delete this message? This cannot be undone.",
       "inbox_deleted": "The message has been deleted.",
       "inbox_retention": "Messages older than 180 days are deleted automatically.",
       "inbox_owner_only": "The inbox is visible only to the owner.",

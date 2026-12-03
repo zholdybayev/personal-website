@@ -1,0 +1,9 @@
+# Public pages may be indexed. The installer, the login form and the private area may not.
+User-agent: *
+Disallow: /setup.php
+Disallow: /kk/login
+Disallow: /ru/login
+Disallow: /en/login
+Disallow: /kk/private
+Disallow: /ru/private
+Disallow: /en/private

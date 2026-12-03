@@ -129,8 +129,9 @@ def php_string(value):
 # ---------------------------------------------------------------------------
 
 class Response:
-    def __init__(self, status, headers, body, url):
-        self.status, self.headers, self.body, self.url = status, headers, body, url
+    def __init__(self, status, headers, raw, url):
+        self.status, self.headers, self.raw, self.url = status, headers, raw, url
+        self.body = raw.decode("utf-8", "replace")      # raw keeps the bytes (e.g. for favicon.ico)
 
     def header(self, name):
         return self.headers.get(name, "") or ""
@@ -160,9 +161,9 @@ class Client:
         request = urllib.request.Request(url, data=data, method=method, headers=headers or {})
         try:
             with self.opener.open(request, timeout=30) as response:
-                return Response(response.status, response.headers, response.read().decode("utf-8", "replace"), url)
+                return Response(response.status, response.headers, response.read(), url)
         except urllib.error.HTTPError as error:
-            return Response(error.code, error.headers, error.read().decode("utf-8", "replace"), url)
+            return Response(error.code, error.headers, error.read(), url)
 
     def get(self, path, headers=None):
         return self.request("GET", path, headers=headers)
@@ -510,7 +511,8 @@ def t07():
             expected = {"name": form("too_short").replace("{min}", "2"), "email": form("invalid_email"),
                         "message": form("too_short").replace("{min}", "10")}
             expect(problems, errors == expected, f"{lang} JS invalid: {errors}")
-            expect(problems, "sent=1" not in page.url and page.url.endswith(f"/{lang}/contact"), f"{lang} JS: form was submitted ({page.url})")
+            expect(problems, page.url.endswith(f"/{lang}/contact") and page.locator('[role="status"]').count() == 0,
+                   f"{lang} JS: form was submitted ({page.url})")
             evidence.append(f"{lang}: JS messages in {lang}")
 
             client = Client(S["server"].base)
@@ -544,8 +546,9 @@ def t08():
         page.fill("#contact-email", "test.visitor@example.com")
         page.fill("#contact-message", "Здравствуйте! Это автоматическое тестовое сообщение.")
         page.check("#contact-consent")
-        page.click("form[data-validate] button[type=submit]")
-        page.wait_for_url("**/ru/contact?sent=1")
+        with page.expect_navigation():          # POST, then 303 back to /ru/contact
+            page.click("form[data-validate] button[type=submit]")
+        expect(problems, page.url.endswith("/ru/contact"), f"after sending: {page.url}")
         status = norm(page.inner_text('[role="status"]'))
         expect(problems, status == txt("ru", "pages.contact.success"), f"status box: '{status}'")
     finally:
@@ -567,7 +570,7 @@ def t09():
     client = Client(S["server"].base)
     token = client.token("/en/contact")
     bot = client.post("/en/contact", contact_fields(token, website="https://spam.example"))
-    expect(problems, bot.status == 303 and "sent=1" in location_path(bot), f"honeypot: {bot.status} → {location_path(bot)}")
+    expect(problems, bot.status == 303 and location_path(bot) == "/en/contact", f"honeypot: {bot.status} → {location_path(bot)}")
     expect(problems, message_count() == 0, "honeypot message was stored")
     statuses = [client.post("/en/contact", contact_fields(token, name=f"Visitor {i}")).status for i in (1, 2, 3)]
     expect(problems, statuses == [303, 303, 303] and message_count() == 3, f"three valid messages: {statuses}, rows {message_count()}")
@@ -1143,6 +1146,158 @@ def t28():
         db_run("DELETE FROM login_attempts")
     return finish(problems, ["2020 message deleted when the owner opened the inbox, recent message kept",
                              "2020 failed-login record deleted on the next attempt, new attempt stored"])
+
+
+# Regression tests for defects found in manual exploratory testing (DEF-01 ... DEF-05)
+
+@test("T-29", "AC-08 (DEF-01)", "The success message appears once, only after a real send: not for a ?sent=1 link, not after a reload; the honeypot gets the identical response")
+def t29():
+    problems = []
+    base = S["server"].base
+    success = txt("en", "pages.contact.success")
+    reset_messages()
+    for path in ("/en/contact?sent=1", "/kk/contact?sent=1"):
+        response = Client(base).get(path)
+        expect(problems, 'role="status"' not in response.body, f"{path}: success box shown although nothing was sent")
+    visitor = Client(base)
+    sent = visitor.post("/en/contact", contact_fields(visitor.token("/en/contact"), name="Real visitor"))
+    first, reload = visitor.get(location_path(sent)), visitor.get(location_path(sent))
+    expect(problems, sent.status == 303 and location_path(sent) == "/en/contact", f"real send: {sent.status} → {location_path(sent)}")
+    expect(problems, success in first.text, "success message missing right after a real send")
+    expect(problems, success not in reload.text, "success message shown again after reload")
+    bot = Client(base)
+    fake = bot.post("/en/contact", contact_fields(bot.token("/en/contact"), name="Bot", website="https://spam.example"))
+    expect(problems, (fake.status, location_path(fake)) == (sent.status, location_path(sent)),
+           f"honeypot response {fake.status} → {location_path(fake)} differs from a real send")
+    expect(problems, success in bot.get(location_path(fake)).text, "honeypot does not get the same one-time success message")
+    expect(problems, message_count() == 1, f"rows: {message_count()} (expected only the real message)")
+    return finish(problems, ["?sent=1 link → no box", "real send → 303 /en/contact, box once, gone after reload",
+                             "honeypot → identical 303 and one-time box, nothing stored"])
+
+
+@test("T-30", "FR-12, NFR-07 (DEF-02)", "/favicon.ico is a real icon (200, ICO) and /robots.txt allows public pages but disallows setup.php, login and private URLs")
+def t30():
+    problems = []
+    base = S["server"].base
+    icon = Client(base).get("/favicon.ico")
+    expect(problems, icon.status == 200 and icon.raw[:4] == b"\x00\x00\x01\x00",
+           f"favicon.ico: HTTP {icon.status}, {icon.header('Content-Type')}, starts with {icon.raw[:4]!r}")
+    expect(problems, "icon" in icon.header("Content-Type"), f"favicon.ico Content-Type '{icon.header('Content-Type')}'")
+    robots = Client(base).get("/robots.txt")
+    expect(problems, robots.status == 200 and robots.header("Content-Type").startswith("text/plain"),
+           f"robots.txt: HTTP {robots.status}, {robots.header('Content-Type')}")
+    expect(problems, "user-agent: *" in robots.body.lower(), "robots.txt has no 'User-agent: *'")
+    rules = [line.split(":", 1)[1].strip() for line in robots.body.splitlines() if line.lower().startswith("disallow:")]
+    blocked = lambda path: any(rule and path.startswith(rule) for rule in rules)
+    for lang in LANGS:
+        for name in PUBLIC_PAGES:
+            if name != "login":
+                expect(problems, not blocked(url_path(lang, name)), f"robots.txt blocks public page {url_path(lang, name)}")
+        for path in (f"/{lang}/login", f"/{lang}/private", f"/{lang}/private/delete"):
+            expect(problems, blocked(path), f"robots.txt does not block {path}")
+    expect(problems, blocked("/setup.php"), "robots.txt does not block /setup.php")
+    expect(problems, (PUBLIC / "favicon.ico").is_file() and (PUBLIC / "robots.txt").is_file(), "files missing in public/ (Apache serves them directly)")
+    return finish(problems, [f"favicon.ico → 200 {icon.header('Content-Type')}, {len(icon.raw)} bytes, ICO header",
+                             f"robots.txt → 200, {len(rules)} Disallow rules: setup, login, private blocked; 24 public pages allowed"])
+
+
+@test("T-31", "NFR-02 (DEF-03)", "Language codes typed in capitals redirect (301) to the lowercase URL with the query string; unknown languages still give 404")
+def t31():
+    problems, evidence = [], []
+    base = S["server"].base
+    for path, expected in (("/EN/", "/en/"), ("/Ru/courses", "/ru/courses"), ("/KK/Contact?x=1&y=2", "/kk/contact?x=1&y=2"), ("/EN", "/en")):
+        response = Client(base).get(path)
+        target = location_path(response)
+        if expect(problems, response.status == 301 and target == expected, f"{path}: HTTP {response.status}, expected 301 → {expected}"):
+            final = Client(base).get(target).status
+            expect(problems, final == 200, f"{target}: HTTP {final}")
+        evidence.append(f"{path} → {response.status} {target}")
+    for path in ("/XX/", "/Xx/courses", "/EN-us/"):
+        status = Client(base).get(path).status
+        expect(problems, status == 404, f"{path}: HTTP {status}")
+    evidence.append("/XX/, /Xx/courses, /EN-us/ → 404")
+    return finish(problems, evidence)
+
+
+@test("T-32", "FR-11 (DEF-04)", "Delete asks for confirmation in the page language (Cancel keeps the message, OK deletes it); without JavaScript the form still deletes")
+def t32():
+    problems, evidence = [], []
+    for lang in ("kk", "en"):
+        reset_messages()
+        send_visitor_message(name=f"Confirm test {lang}")
+        context, page = browser_page()
+        try:
+            ui_login(page, lang, OWNER)
+            shown = []
+            page.once("dialog", lambda dialog: (shown.append(dialog.message), dialog.dismiss()))
+            page.click("ol.inbox button[type=submit]")
+            page.wait_for_timeout(300)
+            expect(problems, shown == [txt(lang, "pages.private.inbox_confirm")], f"{lang}: dialog {shown}")
+            kept = expect(problems, message_count() == 1 and page.locator("ol.inbox button[type=submit]").count() == 1,
+                          f"{lang}: deleted without confirmation / despite Cancel (rows {message_count()})")
+            if not kept:
+                continue                         # nothing left to confirm in this language
+            page.once("dialog", lambda dialog: dialog.accept())
+            with page.expect_navigation():
+                page.click("ol.inbox button[type=submit]")
+            expect(problems, message_count() == 0, f"{lang}: OK did not delete (rows {message_count()})")
+            evidence.append(f"{lang}: '{shown[0] if shown else ''}' – Cancel kept, OK deleted")
+        finally:
+            context.close()
+    reset_messages()
+    send_visitor_message(name="No-JS delete")
+    context, page = browser_page(java_script_enabled=False)
+    try:
+        dialogs = []
+        page.on("dialog", lambda dialog: (dialogs.append(dialog.message), dialog.dismiss()))
+        ui_login(page, "en", OWNER)
+        with page.expect_navigation():
+            page.click("ol.inbox button[type=submit]")
+        expect(problems, message_count() == 0 and not dialogs, f"no-JS: rows {message_count()}, dialogs {dialogs}")
+        evidence.append("without JavaScript: deleted directly (server unchanged)")
+    finally:
+        context.close()
+    return finish(problems, evidence)
+
+
+HEADER_JS = """() => {
+    const box = s => { const r = document.querySelector(s).getBoundingClientRect(); return {top: r.top, mid: r.top + r.height / 2, w: r.width, h: r.height}; };
+    return {header: box('.site-header').h, lang: box('.lang-switch'), theme: box('.theme-toggle'), menu: box('.menu-toggle'),
+            overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth};
+}"""
+
+
+@test("T-33", "NFR-01 (DEF-05)", "At 375 px the header is ≤ 160 px with Menu on the same row as languages and theme; Menu and theme buttons ≥ 44×44 px; no horizontal scrolling at 320 px")
+def t33():
+    problems, heights = [], {}
+    context, page = browser_page(viewport={"width": 375, "height": 812})
+    try:
+        for lang in LANGS:
+            for name in PUBLIC_PAGES:
+                page.goto(url_path(lang, name))
+                info = page.evaluate(HEADER_JS)
+                where = f"375px {lang}/{name}"
+                heights[lang] = max(heights.get(lang, 0), round(info["header"]))
+                expect(problems, info["header"] <= 160, f"{where}: header {info['header']:.0f} px")
+                expect(problems, abs(info["menu"]["mid"] - info["theme"]["mid"]) < 2 and abs(info["lang"]["mid"] - info["theme"]["mid"]) < 2,
+                       f"{where}: Menu not on the language/theme row")
+                for button in ("menu", "theme"):
+                    expect(problems, info[button]["w"] >= 44 and info[button]["h"] >= 44,
+                           f"{where}: {button} button {info[button]['w']:.0f}×{info[button]['h']:.0f} px")
+    finally:
+        context.close()
+    context, page = browser_page(viewport={"width": 320, "height": 640})
+    try:
+        for lang in LANGS:
+            for name in PUBLIC_PAGES:
+                page.goto(url_path(lang, name))
+                info = page.evaluate(HEADER_JS)
+                expect(problems, info["overflow"] <= 0, f"320px {lang}/{name}: {info['overflow']} px horizontal overflow")
+                expect(problems, min(info["menu"]["w"], info["menu"]["h"], info["theme"]["w"], info["theme"]["h"]) >= 44, f"320px {lang}/{name}: button < 44 px")
+    finally:
+        context.close()
+    return finish(problems, ["375 px header height (max per language): " + ", ".join(f"{k} {v} px" for k, v in heights.items()),
+                             "Menu, theme and languages on one row; buttons ≥ 44×44 px", "320 px: 27 pages without horizontal scroll"])
 
 
 # ---------------------------------------------------------------------------

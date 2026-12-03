@@ -191,6 +191,10 @@ main:focus {
   padding-bottom: 0.75rem;
 }
 
+.brand {
+  line-height: 1.35;
+}
+
 .site-name {
   color: var(--text);
   font-size: 1.2rem;
@@ -232,6 +236,9 @@ main:focus {
 }
 
 .lang-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;   /* 44 px touch target */
   text-decoration: none;
 }
 
@@ -257,8 +264,8 @@ main:focus {
 }
 
 .theme-toggle {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;    /* 44 × 44 px touch target */
+  height: 2.75rem;
   padding: 0;
 }
 
@@ -267,7 +274,9 @@ main:focus {
 }
 
 .menu-toggle {
-  padding: 0.4rem 0.9rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;   /* 44 px touch target */
+  padding: 0 0.6rem;
   font-weight: 600;
 }
 
@@ -300,8 +309,27 @@ main:focus {
 
 /* Mobile: the main menu folds behind the "Menu" button (only when JavaScript works) */
 @media (max-width: 759.98px) {
+  /* Compact header: name and role, then one row with languages, theme and Menu */
+  .header-inner {
+    gap: 0.5rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .header-tools {
+    flex-basis: 100%;
+    flex-wrap: wrap;     /* on very narrow screens Menu moves below instead of overflowing */
+    gap: 0.5rem;
+  }
+
+  .lang-switch ul {
+    gap: 0 0.5rem;
+    font-size: 0.9rem;
+  }
+
   .js .menu-toggle {
     display: inline-flex;
+    margin-left: auto;   /* Menu sits at the right end of the row */
   }
 
   .js .site-nav:not(.is-open) {

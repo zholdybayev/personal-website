@@ -7,11 +7,12 @@ declare(strict_types=1);
  * the local server uses it as its router: php -S 127.0.0.1:8000 -t public public/index.php
  */
 
-// Local PHP server only: let it serve real files under /assets and run setup.php.
-// Anything else (including /app/...) goes through the router below and gets a 404.
+// Local PHP server only: let it serve real files under /assets, the two standard root files
+// and run setup.php. Anything else (including /app/...) goes through the router below and gets a 404.
+// (Apache serves real files itself, see .htaccess.)
 if (PHP_SAPI === 'cli-server') {
     $uriPath = explode('?', (string) ($_SERVER['REQUEST_URI'] ?? '/'), 2)[0];
-    if ($uriPath === '/setup.php') {
+    if (in_array($uriPath, ['/setup.php', '/favicon.ico', '/robots.txt'], true)) {
         return false;
     }
     $assetsDir = realpath(__DIR__ . '/assets');
@@ -61,6 +62,13 @@ if ($segments === []) {
     redirect('/' . detect_language() . '/', 302);
 }
 
+// "/EN/Courses" => 301 to "/en/courses" (people type language codes in capitals). Query string is kept.
+$lowerPath = strtolower(request_path());
+if ($lowerPath !== request_path() && request_method() === 'GET' && language_available(strtolower($lang))) {
+    $query = (string) ($_SERVER['QUERY_STRING'] ?? '');
+    redirect($lowerPath . ($query !== '' ? '?' . $query : ''), 301);
+}
+
 if (!language_available($lang)) {
     show_error_page(404, FALLBACK_LANGUAGE);
 }
@@ -91,7 +99,15 @@ function show_page(string $lang, string $route): void
 function contact_page(string $lang): void
 {
     no_store();
-    render('contact', contact_view_data(contact_empty_values(), [], null, isset($_GET['sent'])));
+    // The success box is shown once, only after a real send (not because of a ?sent=1 in the URL).
+    render('contact', contact_view_data(contact_empty_values(), [], null, flash_take() === 'contact_sent'));
+}
+
+/** After a successful send (or a bot's fake one, which must look the same): one-time note, back to the form. */
+function contact_finish(string $lang): never
+{
+    flash_set('contact_sent');
+    redirect(page_url($lang, 'contact'), 303);
 }
 
 /** POST /{lang}/contact: CSRF → honeypot → validation → rate limit → save → redirect. */
@@ -106,7 +122,7 @@ function contact_submit(string $lang): void
     }
     if ($values['website'] !== '') {
         // A bot filled the hidden field: pretend success, store nothing.
-        redirect(page_url($lang, 'contact') . '?sent=1', 303);
+        contact_finish($lang);
     }
     $errors = contact_validate($values);
     if ($errors !== []) {
@@ -125,7 +141,7 @@ function contact_submit(string $lang): void
         render('contact', contact_view_data($values, [], t('form.error_generic')), 503);
         return;
     }
-    redirect(page_url($lang, 'contact') . '?sent=1', 303);
+    contact_finish($lang);
 }
 
 /** Variables for the contact template. */

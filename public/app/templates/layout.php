@@ -56,9 +56,9 @@ $sourceUrl = $projects[0]['url'] ?? '';
       <button type="button" class="theme-toggle" aria-label="<?= e(t('site.theme_toggle')) ?>" title="<?= e(t('site.theme_toggle')) ?>">
         <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
       </button>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><?= e(t('site.menu')) ?></button>
     </div>
 
-    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><?= e(t('site.menu')) ?></button>
     <nav id="site-nav" class="site-nav" aria-label="<?= e(t('site.nav_label')) ?>">
       <ul>
         <?php foreach (NAV_PAGES as $navPage): ?>

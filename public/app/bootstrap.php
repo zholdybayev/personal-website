@@ -105,6 +105,20 @@ function session_cookie_exists(): bool
     return isset($_COOKIE[SESSION_NAME]);
 }
 
+/** Remembers a one-time note (e.g. 'contact_sent') for the next page only. */
+function flash_set(string $note): void
+{
+    $_SESSION['flash'] = $note;
+}
+
+/** Returns the one-time note and forgets it, so a reload or a shared link does not show it again. */
+function flash_take(): ?string
+{
+    $note = $_SESSION['flash'] ?? null;
+    unset($_SESSION['flash']);
+    return is_string($note) ? $note : null;
+}
+
 /** Security headers sent with every PHP response. */
 function send_security_headers(): void
 {

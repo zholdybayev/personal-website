@@ -1,6 +1,7 @@
 /*
  * Small enhancements. The site works without this file:
- * 1. mobile menu button, 2. theme button, 3. contact form checks in the page language.
+ * 1. mobile menu button, 2. theme button, 3. contact form checks in the page language,
+ * 4. a confirmation question before deleting a message.
  */
 (function () {
   'use strict';
@@ -163,4 +164,15 @@
       }
     });
   }
+
+  /* ---------- 4. Confirm before deleting ---------- */
+  // The question comes from data-confirm (page language). "Cancel" stops the form.
+  // Without JavaScript the form is sent directly, as before.
+  Array.prototype.forEach.call(document.querySelectorAll('form[data-confirm]'), function (confirmForm) {
+    confirmForm.addEventListener('submit', function (event) {
+      if (!window.confirm(confirmForm.getAttribute('data-confirm'))) {
+        event.preventDefault();
+      }
+    });
+  });
 })();
