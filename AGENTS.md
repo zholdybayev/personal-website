@@ -17,8 +17,8 @@ docs/                                requirements, design, diagrams, AI evidence
 
 ## Commands
 ```bash
-cp public/app/config.example.php public/app/config.php     # first time only, local values
-php -S 127.0.0.1:8000 -t public public/index.php            # run locally (SQLite)
+php -S 127.0.0.1:8000 -t public public/index.php            # run locally: without config.php it uses dev mode + SQLite
+# production: copy public/app/config.example.php to public/app/config.php on the host and fill it in (docs/05-deployment.md)
 find public -name '*.php' -exec php -l {} \;                # lint
 python3 tests/run_tests.py                                  # all automated tests (starts its own server)
 ```

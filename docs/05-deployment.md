@@ -14,13 +14,13 @@ You do these steps yourself: they need your own accounts and passwords. Never wr
 ## 3. Prepare `config.php` on your computer
 1. Copy `public/app/config.example.php` to `public/app/config.php`.
 2. Fill in:
-   - `env` → `'prod'`
+   - `env` → keep `'prod'` (development mode only works on the local PHP server anyway)
    - `db_dsn` → `'mysql:host=sqlXXX.infinityfree.com;dbname=if0_12345678_site;charset=utf8mb4'`
    - `db_user`, `db_pass` → from step 2
    - `app_secret` → a long random string (e.g. 40+ random letters and digits)
    - `setup_token` → another long random string
    - `private_phone` → your phone number (it is shown only after login)
-   - `base_url` → `'https://YOUR-SUBDOMAIN'`
+   - `base_url` → `'https://YOUR-SUBDOMAIN'` (must start with `https://`, otherwise `setup.php` stops)
 3. `config.php` is in `.gitignore`. Do not commit it and do not send it to anyone.
 
 ## 4. Upload the files
@@ -31,7 +31,7 @@ You do these steps yourself: they need your own accounts and passwords. Never wr
 ## 5. Create the two accounts
 1. Open `https://YOUR-SUBDOMAIN/setup.php?token=YOUR_SETUP_TOKEN`.
 2. Create the **owner** account (your username and a long password; only you know it).
-3. Create the **reviewer** account using the username and password written in `04_Demo.txt` (this is a test account for the teacher).
+3. Create the **reviewer** account with the username and password written in `04_Demo.txt` (a test account for the teacher; it can see the private contact details but not the visitors' messages).
 4. Open `setup.php` again: it must now say it is locked (HTTP 403). Optionally delete `setup.php` from `htdocs`.
 
 ## 6. Launch checks (record results in the report, section "Launch evidence")

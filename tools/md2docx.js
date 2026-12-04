@@ -95,7 +95,7 @@ function table(t) {
   // column widths proportional to longest text (bounded)
   const lens = t.header.map((h, i) => {
     const all = [h.text, ...t.rows.map(r => (r[i] || {}).text || '')];
-    return Math.max(Math.min(Math.max(...all.map(s => s.length)), 60), 5) + 4;
+    return Math.max(Math.min(Math.max(...all.map(s => s.length)), 60), 7) + 4;
   });
   const total = lens.reduce((a, b) => a + b, 0);
   const widths = lens.map(l => Math.floor(CONTENT_W * l / total));

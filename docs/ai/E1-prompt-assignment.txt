@@ -1,0 +1,217 @@
+● Build and publish an original personal website through a
+documented vibe-coding workflow.
+● Apply requirements analysis, software design, coding, testing,
+review and launch as one traceable engineering process.
+
+● Language Support: The completed website must support Kazakh,
+Russian, and English and be fully functional on both desktop and
+mobile devices.
+● Additional Languages: Support for languages such as Japanese,
+Chinese, French, Turkish, or Italian is encouraged but not
+required.
+● Native Language Option: Students whose native language is
+neither Kazakh nor Russian may use their mother tongue (e.g.,
+German, Tatar, Karakalpak, Ukrainian, Uyghur, Uzbek, etc. ).
+
+● Authentication (optional): If implemented, ensure secure
+authentication with a clearly defined threat model. Cosmetic
+login pages without real access control receive no credit.
+● Restricted Content: Store private photos or sensitive content in
+authenticated areas only.
+● Enhancements: Animations are encouraged and can improve user
+experience.
+
+● InfinityFree service provides free hosting and free subdomains.
+It allows students to bring a separately registered domain, but it
+does not provide free custom-domain registration.
+● Use InfinityFree hosting and a free InfinityFree subdomain. A
+separately registered custom domain is optional.
+
+● Domains: Use of an InfinityFree subdomain (e.g.,
+YourStudentID.freedev.app) is acceptable.
+● CSS Frameworks: Any CSS framework may be used on an
+InfinityFree domain, including Bootstrap, Tailwind CSS, Bulma,
+and Materialize.
+
+1. Requirements baseline and Agile plan
+2. Content, privacy and ethical review
+3. Software design and UML models
+4. Vibe-coded implementation
+5. Multilingual and accessible experience
+6. Testing, security and quality improvement
+7. Repository, AI workflow and agentic code review
+8. Deployment, launch evidence and reflection
+
+● Define the target audience, user goals, project scope, constraints,
+risks and exclusions before generating code.
+● Write at least 8 functional requirements and 6 non-functional
+requirements. Include responsiveness, usability, accessibility,
+privacy, security, performance and maintainability.
+
+● Create at least 6 user stories with Given / When / Then
+acceptance criteria. Assign stable IDs such as FR-01, NFR-01,
+US-01 and AC-01.
+● Prepare a small prioritized backlog and use at least two
+iterations. Record what changed after each teacher supervision
+checkpoint.
+
+● Prepare a content inventory for all three languages. Identify the
+source and owner of every photograph, icon, certificate or
+external item.
+● Classify each personal detail as public, private or omitted. Obtain
+permission before publishing information or photographs about
+another person.
+● Write a short privacy and ethical risk assessment covering
+oversharing, copyright, false claims, bias in generated text and
+account security.
+● Provide a clear contact method that does not expose unnecessary
+personal data.
+
+● Create a sitemap and low-fidelity wireframes for desktop and
+mobile layouts.
+● Submit one use-case or sequence diagram and one component or
+class diagram in editable PlantUML or Mermaid source.
+
+● Explain the architecture, page or component structure,
+navigation, language-switching mechanism and storage approach.
+● Document at least two design decisions and their trade-oﬀs.
+Apply reuse where useful, but identify and license every reused
+component.
+
+● Use an AI coding assistant to generate a first version from your
+requirements and design. Save the exact initial prompt and the
+first usable output.
+● Build semantic HTML, maintainable CSS and appropriate
+JavaScript or PHP. Keep content separate from presentation
+where practical.
+
+● Use a repository with meaningful commits. Include README.md
+and AGENTS.md or an equivalent instruction file describing scope,
+commands, conventions and acceptance criteria.
+Repository can be in GitHub or in Vibe Coding platform
+● Inspect generated files and dependencies. Remove unused code,
+placeholder text, fabricated claims, exposed secrets and
+unnecessary packages.
+
+● Provide complete Kazakh, Russian and English versions of all
+essential content, navigation labels, buttons, validation messages
+and page metadata.
+● A visitor must be able to switch languages from every main page
+without becoming lost. Use consistent structure and terminology
+across translations.
+
+● Declare the page language correctly and use UTF-8. Check Kazakh
+and Cyrillic characters on the deployed website.
+● Review translations yourself. Automated translation may assist,
+but untranslated or misleading text counts as an incomplete
+requirement.
+
+● Create a requirements traceability table that maps every
+acceptance criterion to a test and its result.
+● Execute at least 12 tests: navigation, three-language switching,
+responsive layouts, links, forms, accessibility, browser
+compatibility, error handling and deployed-site checks.
+
+● Run automated checks where suitable, then perform manual user
+testing with at least one other person. Record evidence, defects
+and corrections.
+● Review security and dependability: HTTPS, input validation, secret
+handling, authentication if used, graceful failure and backup of
+source files.
+
+● Preserve at least 6 meaningful AI exchanges covering planning,
+implementation, testing, debugging, refactoring and review.
+Record tool and model names when visible.
+● Use context engineering: provide requirements, repository map,
+constraints and relevant files instead of relying on vague
+prompts.
+
+● Ask an agent to review the code against requirements, security,
+accessibility and maintainability. Verify every important finding
+yourself.
+● Document at least 3 accepted suggestions, 1 corrected
+suggestion and 1 rejected suggestion with your reasons and
+evidence.
+
+● Create an InfinityFree account and free subdomain, upload the
+release through the File Manager or FTP, and use the HTTPS
+version of the subdomain.
+● Test the public URL after deployment. Check every language,
+navigation path, asset, form and mobile layout in the hosted
+environment.
+
+● Tag or archive the submitted release. Record the public URL, final
+commit identifier, launch date, screenshots and any hosting
+limitations.
+● Write a 400–600 word reflection on what changed from first
+prompt to launch, what you verified, remaining limitations and
+the next improvement.
+
+● Home page with a short introduction and clear language selector
+● Education: KBTU, major, and previous high school
+● Completed subjects or selected learning portfolio with accurate
+descriptions
+● Hobbies, achievements and extracurricular activities
+● Projects or evidence of skills, with links only when safe to publish
+● Future study or career plans
+● Contact or professional links and a short privacy statement
+● Accessible navigation, meaningful page titles, alternative text and
+responsive layout
+
+Design references
+○ Mihail Eric: https://www.mihaileric.com/
+● Samples
+○ Study how a concise professional identity connects teaching,
+engineering and current work.
+○ (Our “the modern software developer” course author)
+
+○ Lex Fridman: https://www.lexfridman.com
+● Samples
+○ Study simple navigation, topic grouping and direct links to
+work and interests.
+
+○ Andrej Karpathy: https://karpathy.ai
+● Samples
+○ Study chronological storytelling, restrained visual design and
+clear links to projects.
+
+Submission package
+● 01_Report.pdf: requirements, backlog, ethics, design decisions,
+diagrams, traceability, test evidence, launch evidence and
+reflection
+● 02_Source or repository link: complete source, README,
+repository instructions, diagram source and license information
+(GitHub or Vibe Coding Platform repository link).
+● 03_AI_Evidence.pdf: exact prompts and complete responses for
+at least 6 meaningful exchanges, plus your evaluation
+● 04_Demo.txt: public HTTPS URL, final commit identifier, test
+credentials only if a login is required, and known limitations
+Do not submit passwords for personal accounts, hosting
+accounts, email accounts or private repositories.
+
+Teacher supervision checkpoints
+● Checkpoint #01 | Requirements approval: scope, public/private
+content, stories, criteria and backlog
+● Checkpoint #02 | Design approval: sitemap, wireframes, UML,
+architecture and multilingual plan
+● Checkpoint #03 | Prototype review: first deployed or local
+version, repository structure and identified risks
+● Checkpoint #04 | Quality review: traceability, executed tests,
+defects, agentic review and corrections
+● Checkpoint #05 | Launch review: public URL, final evidence,
+reflection and short demonstration
+
+Definition of done
+● The public website opens through HTTPS and contains no broken
+essential links or missing assets.
+● Kazakh, Russian and English content is complete, consistent and
+usable on desktop and mobile screens.
+● Submitted evidence traces requirements through design, code,
+tests, review and deployment.
+● The student can explain the code, architecture, AI-assisted
+decisions, security choices and remaining limitations during the
+demonstration.
+● A website that exists without verifiable engineering evidence is
+incomplete.
+
+Do brief, ask questions to me
