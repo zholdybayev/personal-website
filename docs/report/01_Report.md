@@ -687,6 +687,7 @@ Commit history (one commit per stage, so the history shows the process):
 | `6531697` | 2026-12-04 02:44 | fix: defects from manual exploratory testing (DEF-01..DEF-05) |
 | `62c803c` | 2026-12-04 03:00 | docs: agentic code review report and verified decisions (E5 prompt, E6) |
 | `cb23abd` | 2026-12-04 22:16 | refactor: apply verified review findings (iteration 2) |
+| `1a9a53f` | 2026-12-04 22:19 | docs: report and AI evidence sources, build scripts, deployment notes |
 
 ## 7.2 AI exchanges
 
