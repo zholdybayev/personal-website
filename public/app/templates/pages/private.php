@@ -5,7 +5,7 @@ declare(strict_types=1);
  * @var string $lang
  * @var array  $user      ['id', 'username', 'role']
  * @var array  $messages  inbox rows (owner only), newest first
- * @var bool   $deleted   true after a message was deleted (?deleted=1)
+ * @var ?string $note    one-time note: 'message_deleted', 'message_not_found' or null
  */
 $isOwner = $user['role'] === 'owner';
 $roleName = t($isOwner ? 'pages.private.role_owner' : 'pages.private.role_reviewer');
@@ -14,8 +14,10 @@ $phone = config('private_phone');
 <h1><?= e(t('pages.private.h1')) ?></h1>
 <p class="lead"><?= e(t('pages.private.signed_in', ['user' => $user['username'], 'role' => $roleName])) ?></p>
 
-<?php if ($deleted): ?>
+<?php if ($note === 'message_deleted'): ?>
 <div class="notice notice-success" role="status"><?= e(t('pages.private.inbox_deleted')) ?></div>
+<?php elseif ($note === 'message_not_found'): ?>
+<div class="notice notice-error" role="alert"><?= e(t('pages.private.inbox_not_found')) ?></div>
 <?php endif; ?>
 
 <section class="section" aria-labelledby="private-contact-heading">

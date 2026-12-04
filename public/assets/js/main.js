@@ -167,6 +167,15 @@
 
   /* ---------- 4. Confirm before deleting ---------- */
   // The question comes from data-confirm (page language). "Cancel" stops the form.
+  /* ---------- Focus on messages from the server (review R-03) ---------- */
+  // After a page load with a success or error note from the server, move focus to it,
+  // so screen readers read it at once.
+  var serverNote = document.querySelector('#error-summary:not([hidden]), main .notice');
+  if (serverNote) {
+    serverNote.setAttribute('tabindex', '-1');
+    serverNote.focus();
+  }
+
   // Without JavaScript the form is sent directly, as before.
   Array.prototype.forEach.call(document.querySelectorAll('form[data-confirm]'), function (confirmForm) {
     confirmForm.addEventListener('submit', function (event) {

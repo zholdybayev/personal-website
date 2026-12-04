@@ -20,16 +20,18 @@ function attempt_login(string $username, string $password): string
     $username = mb_substr(trim($username), 0, USERNAME_MAX_LENGTH);
     $ipHash = client_ip_hash();
 
-    login_purge_old_attempts();
-    if (login_failures($ipHash, $username) >= LOGIN_MAX_FAILURES) {
+    purge_expired_data();
+    // Record the attempt BEFORE counting (review R-02): parallel requests each see the others,
+    // so at most 5 passwords can be checked in 15 minutes even with many sessions at once.
+    login_record_failure($ipHash, $username);
+    if (login_failures($ipHash, $username) > LOGIN_MAX_FAILURES) {
         return 'locked';   // checked before the password, so the right password does not help
     }
 
     $user = find_user($username);
     $hash = $user['password_hash'] ?? DUMMY_PASSWORD_HASH;
     if (!password_verify($password, $hash) || $user === null) {
-        login_record_failure($ipHash, $username);
-        return 'invalid';
+        return 'invalid';   // the failure is already recorded above
     }
 
     login_clear_failures($ipHash, $username);
@@ -57,12 +59,6 @@ function login_clear_failures(string $ipHash, string $username): void
     $stmt->execute([$ipHash, $username]);
 }
 
-/** Failed attempts are kept for 24 hours only (privacy statement). */
-function login_purge_old_attempts(): void
-{
-    $stmt = db()->prepare('DELETE FROM login_attempts WHERE created_at < ?');
-    $stmt->execute([db_time_ago(LOGIN_ATTEMPTS_KEEP_SECONDS)]);
-}
 
 /** The user row for a username, or null. */
 function find_user(string $username): ?array

@@ -22,7 +22,8 @@ ErrorDocument 500 "Server error. Please try again later."
     # 2. Dotfiles (.env, .git, ...) are forbidden. .well-known stays open for certificates.
     RewriteRule (^|/)\.(?!well-known/) - [F]
 
-    # 3. Private folder app/ is answered by index.php with a 404, so it looks like it does not exist.
+    # 3. Backup protection for app/: Apache normally answers 403 first because of app/.htaccess
+    #    ("Require all denied"). If that file was not uploaded, index.php answers 404 instead.
     RewriteRule ^app(/|$) index.php [L]
 
     # 4. Front controller: everything that is not a real file goes to index.php.

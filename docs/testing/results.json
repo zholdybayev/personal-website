@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T21:44:49+00:00",
+  "generated_at": "2026-12-04T17:16:22+00:00",
   "environment": {
     "Python": "3.13.18",
     "PHP": "8.3.6",
@@ -7,8 +7,8 @@
     "Chromium": "158.0.8127.88"
   },
   "summary": {
-    "total": 33,
-    "passed": 33,
+    "total": 40,
+    "passed": 40,
     "failed": 0
   },
   "tests": [
@@ -18,7 +18,7 @@
       "description": "Home page in kk/ru/en shows the name, a photo with alt text, the introduction and links to all 6 sections",
       "result": "PASS",
       "details": "kk: h1 'Сәлем, мен — Ануар Жолдыбаев', alt 68 chars, 6/6 section links; ru: h1 'Привет, я Ануар Жолдыбаев', alt 67 chars, 6/6 section links; en: h1 'Hi, I'm Anuar Zholdybayev', alt 74 chars, 6/6 section links",
-      "seconds": 0.39
+      "seconds": 0.29
     },
     {
       "id": "T-02",
@@ -26,7 +26,7 @@
       "description": "Language switcher opens the same page in the chosen language (en→kk and ru→en on Courses)",
       "result": "PASS",
       "details": "en→kk: /kk/courses, lang=kk, h1 'Пәндер'; ru→en: /en/courses, lang=en, h1 'Courses'",
-      "seconds": 0.33
+      "seconds": 0.3
     },
     {
       "id": "T-03",
@@ -50,7 +50,7 @@
       "description": "Courses shows all 17 courses with name and description in every language",
       "result": "PASS",
       "details": "kk: 17/17 courses with descriptions; ru: 17/17 courses with descriptions; en: 17/17 courses with descriptions",
-      "seconds": 0.17
+      "seconds": 0.15
     },
     {
       "id": "T-06",
@@ -58,7 +58,7 @@
       "description": "No horizontal scrolling at 375×812 and 1280×800 on every public page; at 375 px the Menu button opens and closes the navigation",
       "result": "PASS",
       "details": "54 page views (9 pages × 3 languages × 2 widths) without horizontal scroll; menu toggles aria-expanded false→true→false and nav hidden→visible→hidden at 375 px",
-      "seconds": 4.2
+      "seconds": 4.58
     },
     {
       "id": "T-07",
@@ -66,7 +66,7 @@
       "description": "Empty or invalid contact form: messages in the page language (with JavaScript), HTTP 422 for a direct POST (without JavaScript); nothing stored",
       "result": "PASS",
       "details": "kk: JS messages in kk; kk: POST empty → 422, invalid → 422; ru: JS messages in ru; ru: POST empty → 422, invalid → 422; en: JS messages in en; en: POST empty → 422, invalid → 422; rows 0 → 0",
-      "seconds": 1.54
+      "seconds": 1.58
     },
     {
       "id": "T-08",
@@ -90,15 +90,15 @@
       "description": "Wrong password → generic error; after 5 failures the correct password is rejected with the lock message",
       "result": "PASS",
       "details": "wrong password → HTTP 422 'Wrong username or password.'; unknown user → same text; after 5 failures correct password → HTTP 429 'Too many failed attempts. Please try again in 15 minutes.'",
-      "seconds": 0.33
+      "seconds": 0.32
     },
     {
       "id": "T-11",
       "verifies": "AC-11",
       "description": "Owner login shows the phone and the inbox; deleting a message removes it",
       "result": "PASS",
-      "details": "owner sees phone and inbox (HTML in the message escaped); delete → 303 ?deleted=1, row removed, inbox empty",
-      "seconds": 0.06
+      "details": "owner sees phone and inbox (HTML in the message escaped); delete → 303 /en/private with a one-time notice, row removed, inbox empty",
+      "seconds": 0.07
     },
     {
       "id": "T-12",
@@ -114,7 +114,7 @@
       "description": "Reviewer sees the phone but no inbox; POST /en/private/delete → 403 and nothing is deleted",
       "result": "PASS",
       "details": "reviewer sees phone and 'inbox_owner_only'; delete → HTTP 403 'Access denied'; row kept",
-      "seconds": 0.07
+      "seconds": 0.06
     },
     {
       "id": "T-14",
@@ -122,7 +122,7 @@
       "description": "Privacy page is linked in the footer and next to the form; all its sections are shown in every language",
       "result": "PASS",
       "details": "kk: footer + form links, 6 sections; ru: footer + form links, 6 sections; en: footer + form links, 6 sections; footer privacy link on all 27 public pages",
-      "seconds": 0.55
+      "seconds": 0.69
     },
     {
       "id": "T-15",
@@ -130,7 +130,7 @@
       "description": "Unknown page → 404 in the current language with a link home; unknown language → 404 in English",
       "result": "PASS",
       "details": "/en/unknown-page → 404 (en); /xx/ → 404 (en); /xx/courses → 404 (en); /kk/unknown-page → 404 (kk)",
-      "seconds": 0.04
+      "seconds": 0.02
     },
     {
       "id": "T-16",
@@ -138,7 +138,7 @@
       "description": "Every navigation link on every page returns 200; the current item has aria-current=\"page\"",
       "result": "PASS",
       "details": "27 pages × 7 nav links, 21 distinct links all 200; exactly the current item has aria-current=page (none on privacy/login)",
-      "seconds": 0.16
+      "seconds": 0.13
     },
     {
       "id": "T-17",
@@ -146,7 +146,7 @@
       "description": "Every internal link and asset on every page returns 200; no request goes to another origin",
       "result": "PASS",
       "details": "28 pages, 35 distinct internal URLs all 200; 0 requests to other origins (external links only, not loaded: 4)",
-      "seconds": 0.96
+      "seconds": 0.99
     },
     {
       "id": "T-18",
@@ -154,15 +154,15 @@
       "description": "Accessibility on every page: html lang, one h1, alt texts, labels, skip link first in Tab order, landmarks, contrast ≥ 4.5:1 in light and dark theme",
       "result": "PASS",
       "details": "66 page views (11 pages × 3 languages × 2 themes); 2100 text elements, lowest contrast light 6.92:1, dark 7.79:1; one h1, alt, labels (honeypot excluded: aria-hidden), landmarks, Tab → skip link on every page",
-      "seconds": 3.05
+      "seconds": 3.42
     },
     {
       "id": "T-19",
       "verifies": "NFR-05",
       "description": "Security headers on every response; app/ files are not served; session cookie HttpOnly + SameSite=Lax (+ Secure, HSTS over HTTPS)",
       "result": "PASS",
-      "details": "8 responses with CSP (frame-ancestors 'none'), nosniff, Referrer-Policy, Permissions-Policy; app/ files (json, config.php, code, traversal) → 404 without content; session cookie: path=/; HttpOnly; SameSite=Lax; over HTTPS: + Secure, HSTS; static check: .htaccess HTTPS redirect and app/.htaccess deny all present (Apache not run)",
-      "seconds": 0.16
+      "details": "8 responses with CSP (frame-ancestors 'none'), nosniff, Referrer-Policy, Permissions-Policy; app/ files (json, config.php, code, traversal) → 404 without content under php -S (on Apache app/.htaccess answers 403 first — launch check D-07); session cookie: path=/; HttpOnly; SameSite=Lax; over HTTPS: + Secure, HSTS; static check: .htaccess HTTPS redirect and app/.htaccess deny all present (Apache not run)",
+      "seconds": 0.15
     },
     {
       "id": "T-20",
@@ -177,16 +177,16 @@
       "verifies": "NFR-06",
       "description": "Home page transfer size < 300 KB (desktop and phone); CSS + JS < 30 KB",
       "result": "PASS",
-      "details": "1280×800 @1x: 5 requests, 29.6 KB, CSS+JS 17.4 KB; 375×812 @3x: 5 requests, 40.4 KB, CSS+JS 17.4 KB; all CSS+JS files on disk 17.4 KB",
-      "seconds": 0.73
+      "details": "1280×800 @1x: 5 requests, 30.0 KB, CSS+JS 17.7 KB; 375×812 @3x: 5 requests, 40.8 KB, CSS+JS 17.7 KB; all CSS+JS files on disk 17.7 KB",
+      "seconds": 0.75
     },
     {
       "id": "T-22",
       "verifies": "NFR-07",
       "description": "kk/ru/en JSON files have identical keys (and the same {placeholders}); php -l is clean and every PHP file declares strict_types",
       "result": "PASS",
-      "details": "230 key paths identical in kk/ru/en, placeholders match; php -l clean and strict_types in 25 PHP files",
-      "seconds": 0.37
+      "details": "232 key paths identical in kk/ru/en, placeholders match; php -l clean and strict_types in 25 PHP files",
+      "seconds": 0.43
     },
     {
       "id": "T-23",
@@ -201,7 +201,7 @@
       "verifies": "NFR-09",
       "description": "UTF-8 everywhere (Content-Type charset, <meta charset>), correct html lang, Kazakh letters ә ғ қ ң ө ұ ү і shown",
       "result": "PASS",
-      "details": "27 pages: Content-Type charset=utf-8, <meta charset=\"utf-8\">, correct html lang; kk pages letters: ә×111, ғ×103, қ×260, ң×55, ө×39, ұ×68, ү×19, і×367",
+      "details": "27 pages: Content-Type charset=utf-8, <meta charset=\"utf-8\">, correct html lang; kk pages letters: ә×111, ғ×105, қ×263, ң×53, ө×40, ұ×68, ү×19, і×377",
       "seconds": 0.12
     },
     {
@@ -226,7 +226,7 @@
       "description": "Theme follows the system, the button switches and remembers it; fade-in is off with reduced motion; without JavaScript the menu stays visible",
       "result": "PASS",
       "details": "light rgb(255, 255, 255) ↔ dark rgb(18, 19, 22) by button, remembered across pages; dark system setting followed; main animation 'fade-in', 'none' with reduced motion; no-JS 375 px: nav visible, buttons hidden",
-      "seconds": 0.32
+      "seconds": 0.35
     },
     {
       "id": "T-28",
@@ -242,7 +242,7 @@
       "description": "The success message appears once, only after a real send: not for a ?sent=1 link, not after a reload; the honeypot gets the identical response",
       "result": "PASS",
       "details": "?sent=1 link → no box; real send → 303 /en/contact, box once, gone after reload; honeypot → identical 303 and one-time box, nothing stored",
-      "seconds": 0.03
+      "seconds": 0.02
     },
     {
       "id": "T-30",
@@ -266,7 +266,7 @@
       "description": "Delete asks for confirmation in the page language (Cancel keeps the message, OK deletes it); without JavaScript the form still deletes",
       "result": "PASS",
       "details": "kk: 'Бұл хабарламаны өшіресіз бе? Оны қайтару мүмкін емес.' – Cancel kept, OK deleted; en: 'Delete this message? This cannot be undone.' – Cancel kept, OK deleted; without JavaScript: deleted directly (server unchanged)",
-      "seconds": 1.49
+      "seconds": 1.58
     },
     {
       "id": "T-33",
@@ -274,7 +274,63 @@
       "description": "At 375 px the header is ≤ 160 px with Menu on the same row as languages and theme; Menu and theme buttons ≥ 44×44 px; no horizontal scrolling at 320 px",
       "result": "PASS",
       "details": "375 px header height (max per language): kk 118 px, ru 118 px, en 138 px; Menu, theme and languages on one row; buttons ≥ 44×44 px; 320 px: 27 pages without horizontal scroll",
-      "seconds": 1.41
+      "seconds": 1.21
+    },
+    {
+      "id": "T-34",
+      "verifies": "AC-10, NFR-05 (R-02)",
+      "description": "Login lock under parallel requests: 10 sessions at once with a wrong password → at most 5 passwords are checked",
+      "result": "PASS",
+      "details": "10 parallel wrong logins → 5 checked (HTTP 422), 5 locked (HTTP 429)",
+      "seconds": 0.3
+    },
+    {
+      "id": "T-35",
+      "verifies": "NFR-04 (R-01)",
+      "description": "One clean-up on every form/login use: messages > 180 days deleted, IP hash removed after 10 minutes, login records > 24 h deleted",
+      "result": "PASS",
+      "details": "anonymous login POST ran the clean-up: old message deleted, IP hash cleared after 10 min, old login record deleted",
+      "seconds": 0.07
+    },
+    {
+      "id": "T-36",
+      "verifies": "NFR-03, AC-07, AC-08 (R-03)",
+      "description": "After a page load with a server message (login error, contact success), keyboard focus is on that message",
+      "result": "PASS",
+      "details": "kk login error → focus on .notice notice-error; en contact success → focus on the success message",
+      "seconds": 0.4
+    },
+    {
+      "id": "T-37",
+      "verifies": "FR-11 (R-05)",
+      "description": "Deleting a message that no longer exists shows 'already deleted'; a ?deleted=1 link shows no notice",
+      "result": "PASS",
+      "details": "delete id 999999 → 303, then 'already deleted'; ?deleted=1 link → no notice",
+      "seconds": 0.06
+    },
+    {
+      "id": "T-38",
+      "verifies": "FR-12, NFR-08 (R-06)",
+      "description": "A fatal PHP error (memory exhausted in a template) gives the translated 500 page, not a blank page",
+      "result": "PASS",
+      "details": "memory exhausted in education.php → HTTP 500, Kazakh 500 page, one <html>",
+      "seconds": 0.14
+    },
+    {
+      "id": "T-39",
+      "verifies": "NFR-07 (R-07)",
+      "description": "The footer 'Source code' link comes from site.source_url on every page, not from the first project",
+      "result": "PASS",
+      "details": "footer link = site.source_url (https://github.com/zholdybayev/personal-website) in kk/ru/en",
+      "seconds": 0.04
+    },
+    {
+      "id": "T-40",
+      "verifies": "NFR-05 (R-04)",
+      "description": "Production safety: outside the local PHP server dev mode is off and cookies are Secure even if config says env=dev; example config defaults to prod + https; setup.php refuses a non-https base_url",
+      "result": "PASS",
+      "details": "outside php -S with env=dev: is_dev_mode=false, cookie_secure=true; config.example.php: env=prod, base_url https://…; setup.php stops on a non-https base_url",
+      "seconds": 0.14
     }
   ],
   "screenshots": [

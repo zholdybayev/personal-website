@@ -33,6 +33,15 @@ function is_https(): bool
     return ($https !== '' && $https !== 'off') || $proto === 'https';
 }
 
+/**
+ * Secure flag for cookies: always on the real host (it is HTTPS-only), and on the
+ * local PHP server only when the request is HTTPS (review R-04).
+ */
+function cookie_secure(): bool
+{
+    return PHP_SAPI !== 'cli-server' || is_https();
+}
+
 /** A POST field as a string ('' when it is missing or not a string). */
 function post_string(string $key): string
 {
@@ -59,7 +68,7 @@ function remember_language(string $lang): void
     setcookie('lang', $lang, [
         'expires' => time() + 365 * 24 * 60 * 60,
         'path' => '/',
-        'secure' => is_https(),
+        'secure' => cookie_secure(),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);

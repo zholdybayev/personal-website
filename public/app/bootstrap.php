@@ -10,6 +10,16 @@ const APP_DIR = __DIR__;
 const SESSION_NAME = 'AZSESS';
 const SESSION_IDLE_SECONDS = 30 * 60;
 
+// Installed before the libraries are loaded, so even a broken library file gives the 500 page (review R-06).
+set_exception_handler('handle_exception');
+// Fatal errors (out of memory, time limit, syntax errors) are not exceptions: catch them at shutdown.
+register_shutdown_function(function (): void {
+    $error = error_get_last();
+    if ($error !== null && in_array($error['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true)) {
+        handle_exception(new ErrorException($error['message'], 0, $error['type'], $error['file'], $error['line']));
+    }
+});
+
 require APP_DIR . '/lib/i18n.php';
 require APP_DIR . '/lib/http.php';
 require APP_DIR . '/lib/view.php';
@@ -29,11 +39,9 @@ if (PHP_SAPI !== 'cli-server') {
 }
 date_default_timezone_set('Asia/Almaty');
 mb_internal_encoding('UTF-8');
-set_exception_handler('handle_exception');
-
 send_security_headers();
 
-if (config('env') === 'dev') {
+if (is_dev_mode()) {
     ini_set('display_errors', '1');
 }
 
@@ -65,6 +73,15 @@ function load_config(): array
     return $config;
 }
 
+/**
+ * Development mode only on the local PHP server AND with env = 'dev' (review R-04).
+ * On the real host a forgotten 'dev' value can never show errors to visitors.
+ */
+function is_dev_mode(): bool
+{
+    return PHP_SAPI === 'cli-server' && config('env') === 'dev';
+}
+
 /** True when a real config.php exists (setup.php refuses to run without it). */
 function config_file_exists(): bool
 {
@@ -92,7 +109,7 @@ function start_session(): void
     session_set_cookie_params([
         'lifetime' => 0,          // until the browser is closed
         'path' => '/',
-        'secure' => is_https(),
+        'secure' => cookie_secure(),
         'httponly' => true,
         'samesite' => 'Lax',
     ]);

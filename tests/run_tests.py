@@ -30,6 +30,7 @@ import sqlite3
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import traceback
 import urllib.error
@@ -621,12 +622,14 @@ def t11():
     expect(problems, len(ids) == 1, f"{len(ids)} delete buttons")
     if ids:
         deleted = client.post("/en/private/delete", {"csrf": csrf_token(page.body), "id": ids[0]})
-        expect(problems, deleted.status == 303 and location_path(deleted) == "/en/private?deleted=1", f"delete: {deleted.status} → {location_path(deleted)}")
+        expect(problems, deleted.status == 303 and location_path(deleted) == "/en/private", f"delete: {deleted.status} → {location_path(deleted)}")
         expect(problems, message_count() == 0, f"rows after delete: {message_count()}")
-        after = client.get("/en/private?deleted=1")
+        after = client.get("/en/private")
         expect(problems, txt("en", "pages.private.inbox_deleted") in after.text and txt("en", "pages.private.inbox_empty") in after.text, "deleted/empty notice missing")
         expect(problems, "T11" not in after.body, "deleted message still shown")
-    return finish(problems, ["owner sees phone and inbox (HTML in the message escaped)", "delete → 303 ?deleted=1, row removed, inbox empty"])
+        again = client.get("/en/private")
+        expect(problems, txt("en", "pages.private.inbox_deleted") not in again.text, "deleted notice shown again after reload")
+    return finish(problems, ["owner sees phone and inbox (HTML in the message escaped)", "delete → 303 /en/private with a one-time notice, row removed, inbox empty"])
 
 
 @test("T-12", "AC-12, NFR-04", "Anonymous GET /{lang}/private → 303 to the login page; the response contains no private data")
@@ -888,7 +891,7 @@ def t19():
         response = Client(base).get(path)
         leaked = server.setup_token in response.body or server.app_secret in response.body or '"meta"' in response.body or "<?php" in response.body
         expect(problems, response.status in (403, 404) and not leaked, f"{path}: HTTP {response.status}, leaked={leaked}")
-    evidence.append("app/ files (json, config.php, code, traversal) → 404 without content")
+    evidence.append("app/ files (json, config.php, code, traversal) → 404 without content under php -S (on Apache app/.htaccess answers 403 first — launch check D-07)")
     contact = Client(base).get("/en/contact")
     session = next((c for c in contact.header_all("Set-Cookie") if c.startswith("AZSESS=")), "")
     expect(problems, "httponly" in session.lower() and "samesite=lax" in session.lower(), f"session cookie flags: '{session}'")
@@ -1303,6 +1306,158 @@ def t33():
 # ---------------------------------------------------------------------------
 # Screenshots (evidence for the report)
 # ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Regression tests for the agentic code review (R-01 … R-08), iteration 2
+# ---------------------------------------------------------------------------
+
+@test("T-34", "AC-10, NFR-05 (R-02)", "Login lock under parallel requests: 10 sessions at once with a wrong password → at most 5 passwords are checked")
+def t34():
+    problems = []
+    db_run("DELETE FROM login_attempts")
+    sessions = []
+    for _ in range(10):
+        client = Client(S["server"].base)
+        sessions.append((client, client.token("/en/login")))
+    statuses, barrier = [], threading.Barrier(len(sessions))
+
+    def attempt(client, token):
+        barrier.wait()
+        statuses.append(client.post("/en/login", {"csrf": token, "username": REVIEWER["username"], "password": "wrong-parallel"}).status)
+    try:
+        threads = [threading.Thread(target=attempt, args=pair) for pair in sessions]
+        for thread in threads:
+            thread.start()
+        for thread in threads:
+            thread.join()
+        checked = statuses.count(422)
+        expect(problems, checked <= 5, f"{checked} passwords checked in parallel (limit 5): {sorted(statuses)}")
+        expect(problems, statuses.count(429) == 10 - checked, f"other requests not locked: {sorted(statuses)}")
+    finally:
+        db_run("DELETE FROM login_attempts")
+    return finish(problems, [f"10 parallel wrong logins → {statuses.count(422)} checked (HTTP 422), {statuses.count(429)} locked (HTTP 429)"])
+
+
+@test("T-35", "NFR-04 (R-01)", "One clean-up on every form/login use: messages > 180 days deleted, IP hash removed after 10 minutes, login records > 24 h deleted")
+def t35():
+    problems = []
+    reset_messages()
+    db_run("DELETE FROM login_attempts")
+    old = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - 200 * 86400))
+    twenty_min = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - 20 * 60))
+    yesterday = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(time.time() - 25 * 3600))
+    db_run("INSERT INTO messages (name, email, body, lang, ip_hash, created_at) VALUES ('Old', 'o@example.com', 'old message text', 'en', ?, ?)", ("a" * 64, old))
+    db_run("INSERT INTO messages (name, email, body, lang, ip_hash, created_at) VALUES ('Recent', 'r@example.com', 'recent message text', 'en', ?, ?)", ("b" * 64, twenty_min))
+    db_run("INSERT INTO login_attempts (ip_hash, username, created_at) VALUES (?, 'old_try', ?)", ("c" * 64, yesterday))
+    try:
+        client = Client(S["server"].base)   # an anonymous wrong login triggers the clean-up (no owner visit needed)
+        http_login(client, "en", {"username": "cleanup_probe", "password": "wrong-password"})
+        names = [r[0] for r in db_rows("SELECT name FROM messages")]
+        recent_hash = db_rows("SELECT ip_hash FROM messages WHERE name = 'Recent'")
+        old_try = db_rows("SELECT COUNT(*) FROM login_attempts WHERE username = 'old_try'")[0][0]
+        expect(problems, "Old" not in names, "200-day-old message not deleted")
+        expect(problems, recent_hash and recent_hash[0][0] == "", f"IP hash of 20-minute-old message kept: {recent_hash}")
+        expect(problems, old_try == 0, "25-hour-old login record not deleted")
+    finally:
+        reset_messages()
+        db_run("DELETE FROM login_attempts")
+    return finish(problems, ["anonymous login POST ran the clean-up: old message deleted, IP hash cleared after 10 min, old login record deleted"])
+
+
+@test("T-36", "NFR-03, AC-07, AC-08 (R-03)", "After a page load with a server message (login error, contact success), keyboard focus is on that message")
+def t36():
+    problems, evidence = [], []
+    reset_messages()
+    context, page = browser_page()
+    try:
+        page.goto("/kk/login")
+        page.fill("#login-username", "nobody_here")
+        page.fill("#login-password", "wrong-password")
+        page.click("main form button[type=submit]")
+        page.wait_for_load_state("load")
+        focused = page.evaluate("document.activeElement && document.activeElement.className")
+        expect(problems, "notice" in (focused or ""), f"login error: focus on '{focused}'")
+        evidence.append(f"kk login error → focus on .{focused}")
+        page.goto("/en/contact")
+        page.fill("#contact-name", "Focus Test")
+        page.fill("#contact-email", "focus@example.com")
+        page.fill("#contact-message", "Checking where the focus goes after sending.")
+        page.check("#contact-consent")
+        page.click("main form button[type=submit]")
+        page.wait_for_load_state("load")
+        focused = page.evaluate("document.activeElement && document.activeElement.textContent.trim()")
+        expect(problems, focused == txt("en", "pages.contact.success"), f"contact success: focus on '{focused}'")
+        evidence.append("en contact success → focus on the success message")
+    finally:
+        context.close()
+        reset_messages()
+        db_run("DELETE FROM login_attempts")
+    return finish(problems, evidence)
+
+
+@test("T-37", "FR-11 (R-05)", "Deleting a message that no longer exists shows 'already deleted'; a ?deleted=1 link shows no notice")
+def t37():
+    problems = []
+    client = Client(S["server"].base)
+    http_login(client, "en", OWNER)
+    page = client.get("/en/private")
+    response = client.post("/en/private/delete", {"csrf": csrf_token(page.body), "id": "999999"})
+    after = client.get("/en/private")
+    expect(problems, txt("en", "pages.private.inbox_not_found") in after.text, "inbox_not_found notice missing")
+    expect(problems, txt("en", "pages.private.inbox_deleted") not in after.text, "false 'deleted' notice shown")
+    link = client.get("/en/private?deleted=1")
+    expect(problems, txt("en", "pages.private.inbox_deleted") not in link.text, "?deleted=1 link shows a notice")
+    return finish(problems, [f"delete id 999999 → {response.status}, then 'already deleted'", "?deleted=1 link → no notice"])
+
+
+@test("T-38", "FR-12, NFR-08 (R-06)", "A fatal PHP error (memory exhausted in a template) gives the translated 500 page, not a blank page")
+def t38():
+    problems = []
+    broken = Server("fatal", env="prod")
+    try:
+        template = broken.docroot / "app" / "templates" / "pages" / "education.php"
+        code = template.read_text(encoding="utf-8")
+        template.write_text(code.replace("</h1>", '</h1><?php ini_set("memory_limit", "16M"); $x = str_repeat("x", 64 * 1024 * 1024); ?>', 1), encoding="utf-8")
+        response = Client(broken.base).get("/kk/education")
+        expect(problems, response.status == 500, f"HTTP {response.status}")
+        expect(problems, txt("kk", "errors.500.h1") in response.text, "Kazakh 500 page missing")
+        expect(problems, response.body.count("<html") == 1, f"{response.body.count('<html')} <html> tags (mixed output)")
+        expect(problems, txt("kk", "pages.education.intro") not in response.text, "half-rendered page content leaked into the error page")
+    finally:
+        broken.stop()
+    return finish(problems, [f"memory exhausted in education.php → HTTP {response.status}, Kazakh 500 page, one <html>"])
+
+
+@test("T-39", "NFR-07 (R-07)", "The footer 'Source code' link comes from site.source_url on every page, not from the first project")
+def t39():
+    problems = []
+    for lang in LANGS:
+        url = txt(lang, "site.source_url")
+        for name in ["home", "projects", "contact"]:
+            body = Client(S["server"].base).get(url_path(lang, name)).body
+            footer = body[body.find("<footer"):]
+            expect(problems, f'href="{url}"' in footer, f"{lang}/{name}: footer source link is not site.source_url")
+    expect(problems, len({txt(lang, "site.source_url") for lang in LANGS}) == 1, "source_url differs between languages")
+    return finish(problems, [f"footer link = site.source_url ({txt('en', 'site.source_url')}) in kk/ru/en"])
+
+
+@test("T-40", "NFR-05 (R-04)", "Production safety: outside the local PHP server dev mode is off and cookies are Secure even if config says env=dev; example config defaults to prod + https; setup.php refuses a non-https base_url")
+def t40():
+    problems = []
+    copy = Server("cli-check", env="dev")
+    try:
+        script = f"require {php_string(str(copy.docroot / 'app' / 'bootstrap.php'))}; echo json_encode([is_dev_mode(), cookie_secure()]);"
+        out = subprocess.run([PHP, "-r", script], capture_output=True, text=True, timeout=30).stdout.strip()
+        expect(problems, out == "[false,true]", f"CLI with env=dev: [is_dev_mode, cookie_secure] = {out}")
+    finally:
+        copy.stop()
+    example = (PUBLIC / "app" / "config.example.php").read_text(encoding="utf-8")
+    expect(problems, "'env' => 'prod'" in example and "'base_url' => 'https://" in example, "config.example.php defaults are not prod/https")
+    setup = (PUBLIC / "setup.php").read_text(encoding="utf-8")
+    expect(problems, "str_starts_with(config('base_url'), 'https://')" in setup, "setup.php has no https check")
+    return finish(problems, ["outside php -S with env=dev: is_dev_mode=false, cookie_secure=true",
+                             "config.example.php: env=prod, base_url https://…", "setup.php stops on a non-https base_url"])
+
 
 def take_screenshots():
     SCREENS_DIR.mkdir(parents=True, exist_ok=True)

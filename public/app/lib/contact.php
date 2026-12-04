@@ -89,15 +89,11 @@ function messages_all(): array
     return db()->query('SELECT id, name, email, body, lang, created_at FROM messages ORDER BY created_at DESC, id DESC')->fetchAll();
 }
 
-function message_delete(int $id): void
+/** Deletes one message. Returns false when it did not exist (already deleted). */
+function message_delete(int $id): bool
 {
     $stmt = db()->prepare('DELETE FROM messages WHERE id = ?');
     $stmt->execute([$id]);
+    return $stmt->rowCount() > 0;
 }
 
-/** Deletes messages older than 180 days (runs when the owner opens the inbox; there is no cron). */
-function messages_purge_old(): void
-{
-    $stmt = db()->prepare('DELETE FROM messages WHERE created_at < ?');
-    $stmt->execute([db_time_ago(MESSAGE_KEEP_SECONDS)]);
-}

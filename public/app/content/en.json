@@ -18,7 +18,8 @@
     "footer_login": "Log in",
     "footer_logout": "Log out",
     "footer_private": "Private area",
-    "footer_source": "Source code"
+    "footer_source": "Source code",
+    "source_url": "https://github.com/zholdybayev/personal-website"
   },
   "nav": {
     "home": "Home",
@@ -277,7 +278,7 @@
         {
           "heading": "What is collected",
           "paragraphs": [
-            "Contact form: your name, email address, message, the page language, the date, and a one-way scrambled (hashed) form of your IP address used only to stop spam.",
+            "Contact form: your name, email address, message, the page language and the date. A one-way scrambled (hashed) form of your IP address is kept for 10 minutes only, to stop spam.",
             "Login: for failed login attempts, the username and a hashed IP address are kept for 24 hours to stop password guessing.",
             "Cookies: a 'lang' cookie remembers your language for one year; a session cookie is used only on the contact, login and private pages and is removed when you close the browser. Your light or dark theme choice is saved only in your own browser.",
             "There are no analytics, no advertising, and no scripts or fonts from other websites."
@@ -286,7 +287,7 @@
         {
           "heading": "Why and for how long",
           "paragraphs": [
-            "Messages are used only to answer you. They are deleted after I answer, and automatically after 180 days at the latest."
+            "Messages are used only to answer you. I delete them after answering. Messages older than 180 days and login records older than 24 hours are deleted automatically by a clean-up that runs every time the contact form, the login page or the inbox is used."
           ]
         },
         {
@@ -339,6 +340,7 @@
       "inbox_delete": "Delete",
       "inbox_confirm": "Delete this message? This cannot be undone.",
       "inbox_deleted": "The message has been deleted.",
+      "inbox_not_found": "This message was already deleted.",
       "inbox_retention": "Messages older than 180 days are deleted automatically.",
       "inbox_owner_only": "The inbox is visible only to the owner.",
       "logout": "Log out"

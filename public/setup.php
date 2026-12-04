@@ -24,6 +24,11 @@ if (!config_file_exists() || strlen($expected) < SETUP_MIN_TOKEN_LENGTH
     setup_stop(403, 'Access denied: setup needs app/config.php and the correct ?token= value.');
 }
 
+// 1b. On the real host the address must be HTTPS, otherwise canonical links and cookies are wrong (review R-04).
+if (PHP_SAPI !== 'cli-server' && !str_starts_with(config('base_url'), 'https://')) {
+    setup_stop(500, 'Setup stopped: set base_url in app/config.php to your https:// address first.');
+}
+
 // 2. Tables first (safe to repeat), then lock if accounts already exist.
 db_create_tables(db());
 if (users_count() > 0) {

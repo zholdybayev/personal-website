@@ -23,7 +23,7 @@ function db(): PDO
         PDO::ATTR_EMULATE_PREPARES => false,
         PDO::ATTR_TIMEOUT => 5,
     ]);
-    if (config('env') === 'dev') {
+    if (is_dev_mode()) {
         db_create_tables($pdo);   // local convenience; on the host setup.php creates the tables
     }
     return $pdo;
@@ -109,4 +109,18 @@ function db_now(): string
 function db_time_ago(int $seconds): string
 {
     return date('Y-m-d H:i:s', time() - $seconds);
+}
+
+/**
+ * Retention clean-up in ONE place (review R-01). There is no cron on free hosting, so it runs
+ * on every contact POST, login POST and when the owner opens the inbox:
+ *  - messages older than 180 days are deleted,
+ *  - the IP hash is removed from messages once the 10-minute spam window is over,
+ *  - failed-login records older than 24 hours are deleted.
+ */
+function purge_expired_data(): void
+{
+    db()->prepare('DELETE FROM messages WHERE created_at < ?')->execute([db_time_ago(MESSAGE_KEEP_SECONDS)]);
+    db()->prepare("UPDATE messages SET ip_hash = '' WHERE ip_hash <> '' AND created_at < ?")->execute([db_time_ago(CONTACT_WINDOW_SECONDS)]);
+    db()->prepare('DELETE FROM login_attempts WHERE created_at < ?')->execute([db_time_ago(LOGIN_ATTEMPTS_KEEP_SECONDS)]);
 }

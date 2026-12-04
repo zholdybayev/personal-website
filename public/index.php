@@ -130,6 +130,7 @@ function contact_submit(string $lang): void
         return;
     }
     try {
+        purge_expired_data();
         $ipHash = client_ip_hash();
         if (contact_rate_limited($ipHash)) {
             render('contact', contact_view_data($values, [], t('form.rate_limited')), 429);
@@ -193,10 +194,11 @@ function private_page(string $lang): void
     $user = require_login($lang);
     $messages = [];
     if ($user['role'] === 'owner') {
-        messages_purge_old();
+        purge_expired_data();
         $messages = messages_all();
     }
-    render('private', ['messages' => $messages, 'deleted' => isset($_GET['deleted'])]);
+    $note = flash_take();   // one-time note after a delete (not trusted from the URL; review R-05)
+    render('private', ['messages' => $messages, 'note' => $note]);
 }
 
 /** POST /{lang}/private/delete: owner only. */
@@ -208,8 +210,7 @@ function private_delete(string $lang): void
         show_error_page(403, $lang);
     }
     $id = (int) post_string('id');
-    if ($id > 0) {
-        message_delete($id);
-    }
-    redirect(page_url($lang, 'private') . '?deleted=1', 303);
+    $deleted = $id > 0 && message_delete($id);
+    flash_set($deleted ? 'message_deleted' : 'message_not_found');
+    redirect(page_url($lang, 'private'), 303);
 }

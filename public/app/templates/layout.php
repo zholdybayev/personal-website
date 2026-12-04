@@ -10,8 +10,7 @@ declare(strict_types=1);
 $isError = in_array($page, ERROR_PAGES, true);
 $textKey = $isError ? 'errors.' . $page : 'pages.' . $page;
 $noIndex = $isError || $page === 'login' || $page === 'private';
-$projects = t_list('pages.projects.items');
-$sourceUrl = $projects[0]['url'] ?? '';
+$sourceUrl = (string) t('site.source_url');   // explicit key, not the first project (review R-07)
 ?>
 <!DOCTYPE html>
 <html lang="<?= e($lang) ?>">

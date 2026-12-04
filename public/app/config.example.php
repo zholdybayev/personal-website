@@ -9,7 +9,7 @@ declare(strict_types=1);
  */
 return [
     // 'dev' shows PHP errors in the browser and creates tables automatically; 'prod' only logs errors.
-    'env' => 'dev',
+    'env' => 'prod',
 
     // Local: SQLite file. InfinityFree: 'mysql:host=sqlXXX.infinityfree.com;dbname=if0_XXXXXXX_site;charset=utf8mb4'
     'db_dsn' => 'sqlite:' . __DIR__ . '/data/dev.sqlite',
@@ -26,5 +26,5 @@ return [
     'private_phone' => '+7 (700) 000-00-00',
 
     // Address of the site without a trailing slash, used for canonical and hreflang links.
-    'base_url' => 'http://127.0.0.1:8000',
+    'base_url' => 'https://YOUR-SUBDOMAIN',
 ];
