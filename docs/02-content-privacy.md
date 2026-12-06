@@ -11,7 +11,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 | Home | Greeting, lead, short text, photo alt text, 6 section links | ✓ | ✓ | ✓ | Owner's answers |
 | Education | KBTU (program, 3rd year, since 2024), School-lyceum No. 119 (Almaty, 2013–2024), UNT 137/140 | ✓ | ✓ | ✓ | Owner's answers |
 | Courses | 17 course names + descriptions in 3 groups | ✓ | ✓ | ✓ | Course list from the owner; descriptions written for this site from standard course content — **owner must confirm** |
-| Projects | This website; «Ертегілер әлемі»; earlier personal website (2021–2023, no link) | ✓ | ✓ | ✓ | Owner's answers; public pages of both websites |
+| Projects | This website; «Ертегілер әлемі»; earlier personal website (2021–2023, linked) | ✓ | ✓ | ✓ | Owner's answers; public pages of both websites |
 | Hobbies | Physics/astronomy videos, gym, UNT, first car at 19, websites and video editing since 2021 | ✓ | ✓ | ✓ | Owner's answers; the owner's earlier website |
 | Plans | Finish bachelor's; data analyst at an IT company; later move abroad | ✓ | ✓ | ✓ | Owner's answers |
 | Contact | Telegram, GitHub, form labels, consent text, success message | ✓ | ✓ | ✓ | Owner's answers |
@@ -43,7 +43,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 | Hobbies, plans | Public | Hobbies, Plans | Required content |
 | First car bought at 19 (model) | Public | Hobbies | Owner's choice |
 | Telegram handle, GitHub handle | Public | Contact | Chosen contact method |
-| Phone number | **Private** | Private area only (stored in `config.php`, not in Git) | Not needed by the public; prevents scraping and spam calls |
+| Phone number | **Private** on this site | Private area only (stored in `config.php`, not in Git). The separately hosted earlier website still shows it (see below) | Not needed by the public on this site; prevents scraping and spam calls |
 | Visitors' names, emails, messages | **Private** | Inbox, owner only | Visitors' personal data |
 | Grades / GPA | Omitted | — | Not needed; owner did not ask to publish |
 | Date of birth, home address, ID numbers | Omitted | — | Not needed, high risk |
@@ -51,7 +51,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 | Instagram, VK, WhatsApp from the old website | Omitted | — | Personal social accounts; WhatsApp shows the phone number |
 | Prices and service list from the old website | Omitted | — | Out of scope; services are not offered now |
 | Statistics from the old website (lines of code, number of projects) | Omitted | — | Cannot be verified (risk of false claims) |
-| Link to the old website | Omitted for now | — | That page shows the phone number publicly; add the link after removing the number there |
+| Link to the earlier website (zholdybayev.github.io/com) | Public | Projects | Owner's choice. That older page shows the owner's phone number; the owner decided to keep it there |
 
 **Other people:** the site names no other person. If the «Ертегілер әлемі» project had other authors, they must be credited and asked before the project is shown as the owner's work.
 
@@ -59,7 +59,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 
 | Risk | What could go wrong | Control in this project | Remaining risk |
 |---|---|---|---|
-| Oversharing | Phone number, exact car data, grades or location details make the owner easy to target | Classification table above; phone only behind login; no address, birth date or grades | Low |
+| Oversharing | Phone number, exact car data, grades or location details make the owner easy to target | Classification table above; on this site the phone is only behind login; no address, birth date or grades | Medium: the linked earlier website shows the phone number by the owner's choice |
 | Copyright | Using photos, icons or text that belong to someone else | Only the owner's own photo and text; no icon packs or stock images; MIT licence for code, "all rights reserved" for text and photo | Low |
 | False claims | AI writes achievements or skills the owner does not have | Every fact comes from the owner's answers; course descriptions describe course topics, not personal grades; unverified numbers from the old site were removed; the owner reviews all text before launch | Medium until reviewed |
 | Bias in generated text | AI text sounds boastful, stereotyped or uneven between languages | Neutral, factual wording; the same facts in all three languages; translation review by the owner (native Kazakh/Russian) | Low |

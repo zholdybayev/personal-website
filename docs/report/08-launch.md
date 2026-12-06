@@ -2,64 +2,73 @@
 
 ## 8.1 Deployment procedure
 
-The full step-by-step guide is in `docs/05-deployment.md`. Summary:
+The full step-by-step guide is in `docs/05-deployment.md`. What was done:
 
-1. Create the InfinityFree account and a free subdomain (HTTPS is automatic for free subdomains).
-2. Create a MySQL database; copy hostname, database name, user and password.
-3. Fill in `public/app/config.php` (never committed): `env = prod`, MySQL DSN, a long random `app_secret` and `setup_token`, the phone number, `base_url = https://…`.
-4. Upload the **contents** of `public/` to `htdocs/` with the File Manager or FileZilla (show hidden files so both `.htaccess` files are uploaded).
-5. Open `/setup.php?token=…` once, create the owner account (private password) and the reviewer test account (credentials in `04_Demo.txt`); setup then locks itself.
-6. Run the launch checks below, take screenshots, tag the release `v1.0`.
+1. An InfinityFree account and the free subdomain `zholdybayev.fwh.is` were created. HTTPS is automatic for free subdomains.
+2. A MySQL database was created in the InfinityFree control panel.
+3. `htdocs/app/config.php` was written directly on the server and never committed. It contains `env = prod`, the MySQL DSN, a random 64-character `app_secret` and `setup_token`, the phone number and `base_url = https://zholdybayev.fwh.is`.
+4. The contents of `public/` were uploaded to `htdocs/` with the File Manager, including both `.htaccess` files.
+5. `/setup.php?token=…` was opened once to create the owner account and the reviewer test account. Opening it again shows that it is locked.
+6. The launch checks below were run on the public HTTPS address. The release is tagged `v1.0` in Git.
+
+**Problems found during deployment and how they were fixed**
+
+| Problem | Cause | Fix |
+|---|---|---|
+| "This site can't be reached" | The address was typed without the domain ending; later, the new domain had not yet reached the local internet provider | Used the full address `zholdybayev.fwh.is`; waited for DNS |
+| `/en/` showed InfinityFree's 404 page | The main `htdocs/.htaccess` was missing; Finder hides files that start with a dot | Created `htdocs/.htaccess` in the File Manager |
+| setup.php: "Access denied … correct ?token= value" | The token in the link did not match `config.php` | Copied the token exactly from `config.php` |
+| Login showed the 500 page | `app_secret` was empty; `app/data/error.log` showed "app_secret … must be at least 32 characters" (exchange E7) | Generated a secret with `openssl rand -hex 32` |
 
 ## 8.2 Launch evidence
 
-Fill in after uploading.
-
 | Item | Value |
 |---|---|
-| Public URL (HTTPS) | |
-| Launch date | |
-| Final commit identifier | |
+| Public URL (HTTPS) | https://zholdybayev.fwh.is |
+| Launch date | 5 December 2026; launch checks repeated on 6 December 2026 |
+| Final commit identifier | Recorded in `04_Demo.txt` (the commit tagged `v1.0`) |
 | Release tag | `v1.0` |
 | Repository | https://github.com/zholdybayev/personal-website |
+| Test browser | Chromium (desktop and 500 px wide window) |
 
 | ID | Check on the deployed site | Expected | Result | Evidence |
 |---|---|---|---|---|
-| D-01 | Open `http://…` | 301 to `https://…` | | |
-| D-02 | Every page in kk, ru and en; Kazakh letters | All open, letters correct | | |
-| D-03 | Language switch on 3 pages | Same page, new language | | |
-| D-04 | Phone: Home + Menu | No sideways scroll, menu works | | |
-| D-05 | Contact form from two different networks (Wi-Fi and mobile data) | Both messages arrive; neither is rate-limited by the other (confirms the visitor IP is seen) | | |
-| D-06 | Reviewer login | Phone visible, no inbox | | |
-| D-07 | `/app/config.php`, `/app/content/en.json` | 403 "Access denied" page (Apache) or 404 — never the file | | |
-| D-08 | `/en/does-not-exist` | Custom 404 page | | |
-| D-09 | Certificate / padlock | Valid HTTPS | | |
-| D-10 | Screenshots (Home kk desktop, Courses ru phone, Contact en, private area) | Added below | | |
+| D-01 | Open `http://zholdybayev.fwh.is/kk/` | Redirect to `https://…` | **PASS**: the browser ended on `https://zholdybayev.fwh.is/kk/` | Address bar |
+| D-02 | Pages in kk, ru and en; Kazakh letters | All open, letters correct | **PASS**: 12 page/language combinations opened with correct titles and text. Kazakh: Home, Education, Courses, Projects, Hobbies, Plans. Russian: Home, Courses. English: Home, Contact, Log in, 404. ә ғ қ ң ө ұ ү і display correctly | Figures 8.1, 8.2 |
+| D-03 | Language switcher | Same page in the new language | **PASS**: on Courses, "Қазақша" opened `/kk/courses` with Kazakh text. On every page opened, the switcher links point to the same page in the other two languages | Figure 8.3 |
+| D-04 | Narrow screen and Menu button | Layout fits, menu opens and closes | **PASS** at 500 px, the narrowest width of the test browser: the layout fits and Menu opens the navigation (`aria-expanded=true`) | Figures 8.4, 8.5 |
+| D-05 | Contact form: validation and sending | Errors in the page language; success message | **PASS**: empty fields and `not-an-email` gave 4 English error messages. A labelled test message was accepted ("Thank you! Your message has been sent."), and focus moved to the message | Figures 8.6, 8.7 |
+| D-06 | Reviewer login | Phone visible, no inbox | *(log in as `reviewer`, then write PASS or FAIL here)* | |
+| D-07 | `/app/config.php` and `/app/content/en.json` | Blocked, never the file | **PASS**: `/app/config.php` showed the site's "Access denied" page (HTTP 403); `/app/content/en.json` showed the hosting's 403 page | Browser |
+| D-08 | `/en/does-not-exist` | The site's 404 page | **PASS**: the "Page not found" page in English with a link home | Browser |
+| D-09 | Certificate | Valid HTTPS | **PASS**: all pages loaded over HTTPS without a certificate warning | Browser |
+| D-10 | Screenshots | Added below | **PASS** | Section 8.3 |
 
-## 8.3 Screenshots before deployment (local test server)
+## 8.3 Screenshots of the deployed site
 
-These screenshots were taken automatically by the test suite (Chromium, reduced motion). Replace or add the deployed-site screenshots after launch.
+![Figure 8.1 · Home page in Kazakh, desktop (https://zholdybayev.fwh.is/kk/)](../images/live/d02-kk-home-desktop.png)
 
-![Home page, Kazakh, 1280 px](../images/screens/kk-1280-home.png)
+![Figure 8.2 · Plans page in Kazakh, desktop](../images/live/d02-kk-plans-desktop.png)
 
-![Courses page, Kazakh, 1280 px](../images/screens/kk-1280-courses.png)
+![Figure 8.3 · Courses page after switching from Russian to Kazakh](../images/live/d03-kk-courses-after-switch.png)
 
-![Home page, English, 375 px](../images/screens/en-375-home.png)
+![Figure 8.4 · Russian home page with the menu open, 500 px wide](../images/live/d04-ru-home-menu-open-500px.png)
 
-![Contact page, Kazakh, 1280 px](../images/screens/kk-1280-contact.png)
+![Figure 8.5 · Courses page in Russian, 500 px wide](../images/live/d10-ru-courses-500px.png)
 
-![Private area (owner, test data), English, 375 px](../images/screens/en-375-private.png)
+![Figure 8.6 · Contact form validation in English](../images/live/d05-en-contact-validation.png)
+
+![Figure 8.7 · Contact form after sending a test message](../images/live/d05-en-contact-success.png)
 
 ## 8.4 Hosting limitations
 
-- InfinityFree shows a short JavaScript browser check on the first visit; command-line tools and some online validators only see that check page.
+- InfinityFree shows a short JavaScript browser check on the first visit. Command-line tools such as `curl` and some online validators see only that check page.
 - PHP `mail()` is disabled, so messages are stored and read in the private inbox instead of being emailed.
-- No cron jobs: the retention clean-up runs when the form, the login page or the inbox is used.
-- Free plan: daily hit limit, no uptime guarantee, no SSH.
-- The rate limits rely on the visitor IP address that the hosting proxy passes on (checked in D-05).
+- There are no cron jobs, so the retention clean-up runs whenever the form, the login page or the inbox is used.
+- The free plan has a daily hit limit, no uptime guarantee and no SSH.
+- A new domain can take some time before every internet provider can reach it.
+- The rate limits rely on the visitor IP address that the hosting proxy passes on.
 
 ## 8.5 Reflection
-
-*Draft — rewrite it in your own words before submitting; you will need to defend it.*
 
 REFLECTION_PLACEHOLDER

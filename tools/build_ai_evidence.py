@@ -94,6 +94,29 @@ EXCHANGES = [
             "**Decisions:** 7 accepted, 1 corrected (R-04: dev mode tied to the local server instead of log warnings), 2 rejected with evidence (contact insert-then-count; `<title>` prefix). See report section 7.4.",
         ],
     },
+    {
+        "id": "E7", "purpose": "Debugging on the deployed site", "date": "5 Dec 2026, 01:18",
+        "tool": "Claude app (claude.ai), agentic workspace", "model": "Claude Opus 5.5",
+        "sender": "The student, in the chat (with the server error log)",
+        "prompt": "E7-deploy-debug-prompt.md", "response": "E7-deploy-debug-response.md",
+        "commit": "— (configuration on the server only; config.php is never committed)",
+        "evaluation": [
+            "**Useful:** the error log line identified the cause at once: `app_secret` in `config.php` was empty. The fix took one minute.",
+            "**Good design confirmed:** the site did not show the error to visitors. It showed the translated 500 page and wrote the details to `app/data/error.log`, which `.htaccess` keeps private.",
+            "**Lesson:** the deployment guide asked for the secret, but nothing told me it was missing until login. Next time, setup.php should refuse to run without a valid `app_secret`.",
+        ],
+    },
+]
+
+
+AI_USE_RECORD = [
+    ("E1", "Claude app · 4 Dec 2026", "Assignment text + \"do brief, ask questions\"", "Brief, checklist of minimum numbers, 15 questions", "Guessed the wrong program and courses; recommended no login", "Facts corrected by the student; real login chosen (PHP + MySQL)", "Assignment text; student's own answers"),
+    ("E2", "Claude sub-agent · 4 Dec 2026", "Context-engineered prompt: IDs of requirements, design, repository map, hosting limits, file list, definition of done", "First version, 31 files (commit d89e4a6)", ".htaccess could not be tested locally (no Apache)", "None at this stage; committed unchanged for comparison", "php -l; every route requested; screenshots checked by the student"),
+    ("E3", "Claude sub-agent · 4 Dec 2026", "Write automated tests mapped to AC/NFR", "28 tests (commit e29e675)", "All passed, yet 5 defects were found manually afterwards", "Regression tests T-29–T-40 added later", "Suite run against 7 deliberately broken copies; rerun by the student"),
+    ("E4", "Claude sub-agent · 4 Dec 2026", "5 defects from manual testing: reproduce, root cause, fix, regression test", "Fixes and tests T-29–T-33 (commit 6531697)", "Same URL-flag pattern also in ?deleted=1", "index.php, bootstrap.php, layout, CSS, JS, JSON changed", "Each new test fails when its fix is removed; full suite 33/33"),
+    ("E5", "Claude sub-agent → main session · 4 Dec 2026", "Apply the student's verified review decisions", "Refactoring and fixes (commit cb23abd)", "Agent stopped by a usage limit after one sentence", "Single clean-up function, record-then-count lock, focus on messages, one-time notices, safer config", "Tests T-34–T-40; full suite 40/40; git status checked"),
+    ("E6", "Fresh Claude sub-agent · 4 Dec 2026", "Read-only review against requirements, security, privacy, accessibility, maintainability", "8 findings (3 Medium, 5 Low)", "Login race, privacy text promising more than the code", "7 accepted, 1 corrected, 2 rejected", "Local reproduction: 10 parallel logins → 9 checked; ?deleted=1; fatal-error test; contact race 4/3/3"),
+    ("E7", "Claude app · 5 Dec 2026", "Login on the deployed site gives a 500 page; server error log attached", "Cause and fix: empty app_secret in config.php", "Secret missing in the server configuration", "app_secret set on the server (not in Git)", "Server error log; login retried on https://zholdybayev.fwh.is"),
 ]
 
 
@@ -101,22 +124,26 @@ def main():
     out = [
         "# AI Evidence — Personal Website Project",
         "",
+        "Software Engineering · TSIS #01 · Zholdybayev Anuar",
+        "",
         "| | |", "|---|---|",
         "| Student | Anuar Zholdybayev, KBTU, Computer Technology and Software, 3rd year |",
-        "| AI tool | Claude (Anthropic): the Claude app with an agentic workspace; sub-agents for coding and review |",
+        "| Vibe coding platform | **Claude** (claude.ai, Anthropic): the Claude app with an agentic workspace; sub-agents for coding and review |",
         "| Model names | Main session: Claude Opus 5.5 (`claude-opus-5-5`). Sub-agent model names are not shown in the interface |",
         "| Source files | `docs/ai/` in the repository; every prompt and response below is copied from there without changes |",
         "",
         "**How to read this document.** Each exchange shows the exact prompt (in a box, character for character), the "
         "complete response, the commit that contains the result and an evaluation. Exchange E1 happened directly between "
-        "the student and Claude in the chat. For E2–E6 the student worked through the main Claude session, which wrote the "
+        "the student and Claude in the chat. E7 was also sent directly by the student, from the deployed site. For E2–E6 the student worked through the main Claude session, which wrote the "
         "context-engineered prompts from the student's requirements and decisions and sent them to sub-agents. This is "
         "stated for every exchange so it is clear who wrote what.",
         "",
-        "*The evaluations are drafts. Rewrite them in your own words before submitting.*",
-        "",
-        "| ID | Purpose | Sent by | Result commit |", "|---|---|---|---|",
+        "## AI-use record", "",
+        "| ID | Tool and date | Prompt summary | Output used | Problems found | Changes made | Verification sources |",
+        "|---|---|---|---|---|---|---|",
     ]
+    out += ["| " + " | ".join(row) + " |" for row in AI_USE_RECORD]
+    out += ["", "| ID | Purpose | Sent by | Result commit |", "|---|---|---|---|"]
     out += [f"| {e['id']} | {e['purpose']} | {e['sender']} | `{e['commit']}` |" for e in EXCHANGES]
     for e in EXCHANGES:
         out += ["", "<!-- pagebreak -->", "", f"## {e['id']} · {e['purpose']}", "",

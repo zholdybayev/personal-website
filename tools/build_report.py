@@ -111,10 +111,11 @@ def title():
 | Student | Anuar Zholdybayev |
 | University | Kazakh-British Technical University (KBTU) |
 | Program, year | Computer Technology and Software, 3rd year |
-| Course / teacher | (fill in) |
-| Public URL | (fill in after deployment) |
+| Course | Software Engineering · TSIS #01 |
+| Public URL | https://zholdybayev.fwh.is |
 | Repository | https://github.com/zholdybayev/personal-website |
-| Release | `v1.0`, final commit (fill in) |
+| Release | tag `v1.0`; final commit identifier in `04_Demo.txt` |
+| Vibe coding platform | Claude (claude.ai, Anthropic) |
 | Date | December 2026 |
 
 **Contents**

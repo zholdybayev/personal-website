@@ -2,7 +2,7 @@
 
 ## 7.1 Repository
 
-- Planned public repository: `https://github.com/zholdybayev/personal-website`. It contains the complete source, `README.md`, `AGENTS.md`, `LICENSE` (MIT for code, all rights reserved for text and photo), the Mermaid diagram sources in `docs/diagrams/`, the tests and all evidence in `docs/`.
+- Public repository: `https://github.com/zholdybayev/personal-website`. It contains the complete source, `README.md`, `AGENTS.md`, `LICENSE` (MIT for code, all rights reserved for text and photo), the Mermaid diagram sources in `docs/diagrams/`, the tests and all evidence in `docs/`.
 - `AGENTS.md` gives AI agents the scope, a repository map, the commands (run, lint, test), the conventions (no inline JS, text only in JSON, `e()` escaping, prepared statements, CSRF) and the acceptance rule: all tests pass and the related AC still holds.
 - Secrets are not in the repository: `public/app/config.php` is in `.gitignore`; `git grep` finds no passwords, tokens or the phone number.
 
@@ -20,6 +20,7 @@ GIT_LOG_PLACEHOLDER
 | E4 | Debugging | Same coding agent | Main session (5 defects from manual testing) → coding agent | Root causes with file:line, fixes, regression tests T-29–T-33 | E4, commit `6531697` |
 | E5 | Refactoring | Coding agent (stopped by a usage limit) → main Claude session | Main session → coding agent | One clean-up function, one-time notices, safer configuration; tests T-34–T-40 | E5, commit `cb23abd` |
 | E6 | Review | Fresh Claude sub-agent that had not seen the code being written | Main session → reviewer agent | 8 findings (3 Medium, 5 Low) | E6, section 7.4 |
+| E7 | Debugging on the deployed site | Claude app, Claude Opus 5.5 | Student (with the server error log) → Claude | Cause found: empty `app_secret` in `config.php` | E7, section 8.1 |
 
 ## 7.3 Context engineering
 

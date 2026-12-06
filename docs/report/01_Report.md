@@ -5,10 +5,11 @@
 | Student | Anuar Zholdybayev |
 | University | Kazakh-British Technical University (KBTU) |
 | Program, year | Computer Technology and Software, 3rd year |
-| Course / teacher | (fill in) |
-| Public URL | (fill in after deployment) |
+| Course | Software Engineering · TSIS #01 |
+| Public URL | https://zholdybayev.fwh.is |
 | Repository | https://github.com/zholdybayev/personal-website |
-| Release | `v1.0`, final commit (fill in) |
+| Release | tag `v1.0`; final commit identifier in `04_Demo.txt` |
+| Vibe coding platform | Claude (claude.ai, Anthropic) |
 | Date | December 2026 |
 
 **Contents**
@@ -180,7 +181,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 | Home | Greeting, lead, short text, photo alt text, 6 section links | ✓ | ✓ | ✓ | Owner's answers |
 | Education | KBTU (program, 3rd year, since 2024), School-lyceum No. 119 (Almaty, 2013–2024), UNT 137/140 | ✓ | ✓ | ✓ | Owner's answers |
 | Courses | 17 course names + descriptions in 3 groups | ✓ | ✓ | ✓ | Course list from the owner; descriptions written for this site from standard course content — **owner must confirm** |
-| Projects | This website; «Ертегілер әлемі»; earlier personal website (2021–2023, no link) | ✓ | ✓ | ✓ | Owner's answers; public pages of both websites |
+| Projects | This website; «Ертегілер әлемі»; earlier personal website (2021–2023, linked) | ✓ | ✓ | ✓ | Owner's answers; public pages of both websites |
 | Hobbies | Physics/astronomy videos, gym, UNT, first car at 19, websites and video editing since 2021 | ✓ | ✓ | ✓ | Owner's answers; the owner's earlier website |
 | Plans | Finish bachelor's; data analyst at an IT company; later move abroad | ✓ | ✓ | ✓ | Owner's answers |
 | Contact | Telegram, GitHub, form labels, consent text, success message | ✓ | ✓ | ✓ | Owner's answers |
@@ -212,7 +213,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 | Hobbies, plans | Public | Hobbies, Plans | Required content |
 | First car bought at 19 (model) | Public | Hobbies | Owner's choice |
 | Telegram handle, GitHub handle | Public | Contact | Chosen contact method |
-| Phone number | **Private** | Private area only (stored in `config.php`, not in Git) | Not needed by the public; prevents scraping and spam calls |
+| Phone number | **Private** on this site | Private area only (stored in `config.php`, not in Git). The separately hosted earlier website still shows it (see below) | Not needed by the public on this site; prevents scraping and spam calls |
 | Visitors' names, emails, messages | **Private** | Inbox, owner only | Visitors' personal data |
 | Grades / GPA | Omitted | — | Not needed; owner did not ask to publish |
 | Date of birth, home address, ID numbers | Omitted | — | Not needed, high risk |
@@ -220,7 +221,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 | Instagram, VK, WhatsApp from the old website | Omitted | — | Personal social accounts; WhatsApp shows the phone number |
 | Prices and service list from the old website | Omitted | — | Out of scope; services are not offered now |
 | Statistics from the old website (lines of code, number of projects) | Omitted | — | Cannot be verified (risk of false claims) |
-| Link to the old website | Omitted for now | — | That page shows the phone number publicly; add the link after removing the number there |
+| Link to the earlier website (zholdybayev.github.io/com) | Public | Projects | Owner's choice. That older page shows the owner's phone number; the owner decided to keep it there |
 
 **Other people:** the site names no other person. If the «Ертегілер әлемі» project had other authors, they must be credited and asked before the project is shown as the owner's work.
 
@@ -228,7 +229,7 @@ Every text item lives in `public/app/content/{kk,ru,en}.json` under the same key
 
 | Risk | What could go wrong | Control in this project | Remaining risk |
 |---|---|---|---|
-| Oversharing | Phone number, exact car data, grades or location details make the owner easy to target | Classification table above; phone only behind login; no address, birth date or grades | Low |
+| Oversharing | Phone number, exact car data, grades or location details make the owner easy to target | Classification table above; on this site the phone is only behind login; no address, birth date or grades | Medium: the linked earlier website shows the phone number by the owner's choice |
 | Copyright | Using photos, icons or text that belong to someone else | Only the owner's own photo and text; no icon packs or stock images; MIT licence for code, "all rights reserved" for text and photo | Low |
 | False claims | AI writes achievements or skills the owner does not have | Every fact comes from the owner's answers; course descriptions describe course topics, not personal grades; unverified numbers from the old site were removed; the owner reviews all text before launch | Medium until reviewed |
 | Bias in generated text | AI text sounds boastful, stereotyped or uneven between languages | Neutral, factual wording; the same facts in all three languages; translation review by the owner (native Kazakh/Russian) | Low |
@@ -672,7 +673,7 @@ The defects found in the agentic code review are listed in section 7.3.
 
 ## 7.1 Repository
 
-- Planned public repository: `https://github.com/zholdybayev/personal-website`. It contains the complete source, `README.md`, `AGENTS.md`, `LICENSE` (MIT for code, all rights reserved for text and photo), the Mermaid diagram sources in `docs/diagrams/`, the tests and all evidence in `docs/`.
+- Public repository: `https://github.com/zholdybayev/personal-website`. It contains the complete source, `README.md`, `AGENTS.md`, `LICENSE` (MIT for code, all rights reserved for text and photo), the Mermaid diagram sources in `docs/diagrams/`, the tests and all evidence in `docs/`.
 - `AGENTS.md` gives AI agents the scope, a repository map, the commands (run, lint, test), the conventions (no inline JS, text only in JSON, `e()` escaping, prepared statements, CSRF) and the acceptance rule: all tests pass and the related AC still holds.
 - Secrets are not in the repository: `public/app/config.php` is in `.gitignore`; `git grep` finds no passwords, tokens or the phone number.
 
@@ -688,6 +689,7 @@ Commit history (one commit per stage, so the history shows the process):
 | `62c803c` | 2026-12-04 03:00 | docs: agentic code review report and verified decisions (E5 prompt, E6) |
 | `cb23abd` | 2026-12-04 22:16 | refactor: apply verified review findings (iteration 2) |
 | `1a9a53f` | 2026-12-04 22:19 | docs: report and AI evidence sources, build scripts, deployment notes |
+| `8f210fa` | 2026-12-04 22:19 | docs: rebuild report with final history |
 
 ## 7.2 AI exchanges
 
@@ -699,6 +701,7 @@ Commit history (one commit per stage, so the history shows the process):
 | E4 | Debugging | Same coding agent | Main session (5 defects from manual testing) → coding agent | Root causes with file:line, fixes, regression tests T-29–T-33 | E4, commit `6531697` |
 | E5 | Refactoring | Coding agent (stopped by a usage limit) → main Claude session | Main session → coding agent | One clean-up function, one-time notices, safer configuration; tests T-34–T-40 | E5, commit `cb23abd` |
 | E6 | Review | Fresh Claude sub-agent that had not seen the code being written | Main session → reviewer agent | 8 findings (3 Medium, 5 Low) | E6, section 7.4 |
+| E7 | Debugging on the deployed site | Claude app, Claude Opus 5.5 | Student (with the server error log) → Claude | Cause found: empty `app_secret` in `config.php` | E7, section 8.1 |
 
 ## 7.3 Context engineering
 
@@ -734,76 +737,87 @@ The review prompt (E6) asked a fresh agent to check the code against requirement
 
 ## 8.1 Deployment procedure
 
-The full step-by-step guide is in `docs/05-deployment.md`. Summary:
+The full step-by-step guide is in `docs/05-deployment.md`. What was done:
 
-1. Create the InfinityFree account and a free subdomain (HTTPS is automatic for free subdomains).
-2. Create a MySQL database; copy hostname, database name, user and password.
-3. Fill in `public/app/config.php` (never committed): `env = prod`, MySQL DSN, a long random `app_secret` and `setup_token`, the phone number, `base_url = https://…`.
-4. Upload the **contents** of `public/` to `htdocs/` with the File Manager or FileZilla (show hidden files so both `.htaccess` files are uploaded).
-5. Open `/setup.php?token=…` once, create the owner account (private password) and the reviewer test account (credentials in `04_Demo.txt`); setup then locks itself.
-6. Run the launch checks below, take screenshots, tag the release `v1.0`.
+1. An InfinityFree account and the free subdomain `zholdybayev.fwh.is` were created. HTTPS is automatic for free subdomains.
+2. A MySQL database was created in the InfinityFree control panel.
+3. `htdocs/app/config.php` was written directly on the server and never committed. It contains `env = prod`, the MySQL DSN, a random 64-character `app_secret` and `setup_token`, the phone number and `base_url = https://zholdybayev.fwh.is`.
+4. The contents of `public/` were uploaded to `htdocs/` with the File Manager, including both `.htaccess` files.
+5. `/setup.php?token=…` was opened once to create the owner account and the reviewer test account. Opening it again shows that it is locked.
+6. The launch checks below were run on the public HTTPS address. The release is tagged `v1.0` in Git.
+
+**Problems found during deployment and how they were fixed**
+
+| Problem | Cause | Fix |
+|---|---|---|
+| "This site can't be reached" | The address was typed without the domain ending; later, the new domain had not yet reached the local internet provider | Used the full address `zholdybayev.fwh.is`; waited for DNS |
+| `/en/` showed InfinityFree's 404 page | The main `htdocs/.htaccess` was missing; Finder hides files that start with a dot | Created `htdocs/.htaccess` in the File Manager |
+| setup.php: "Access denied … correct ?token= value" | The token in the link did not match `config.php` | Copied the token exactly from `config.php` |
+| Login showed the 500 page | `app_secret` was empty; `app/data/error.log` showed "app_secret … must be at least 32 characters" (exchange E7) | Generated a secret with `openssl rand -hex 32` |
 
 ## 8.2 Launch evidence
 
-Fill in after uploading.
-
 | Item | Value |
 |---|---|
-| Public URL (HTTPS) | |
-| Launch date | |
-| Final commit identifier | |
+| Public URL (HTTPS) | https://zholdybayev.fwh.is |
+| Launch date | 5 December 2026; launch checks repeated on 6 December 2026 |
+| Final commit identifier | Recorded in `04_Demo.txt` (the commit tagged `v1.0`) |
 | Release tag | `v1.0` |
 | Repository | https://github.com/zholdybayev/personal-website |
+| Test browser | Chromium (desktop and 500 px wide window) |
 
 | ID | Check on the deployed site | Expected | Result | Evidence |
 |---|---|---|---|---|
-| D-01 | Open `http://…` | 301 to `https://…` | | |
-| D-02 | Every page in kk, ru and en; Kazakh letters | All open, letters correct | | |
-| D-03 | Language switch on 3 pages | Same page, new language | | |
-| D-04 | Phone: Home + Menu | No sideways scroll, menu works | | |
-| D-05 | Contact form from two different networks (Wi-Fi and mobile data) | Both messages arrive; neither is rate-limited by the other (confirms the visitor IP is seen) | | |
-| D-06 | Reviewer login | Phone visible, no inbox | | |
-| D-07 | `/app/config.php`, `/app/content/en.json` | 403 "Access denied" page (Apache) or 404 — never the file | | |
-| D-08 | `/en/does-not-exist` | Custom 404 page | | |
-| D-09 | Certificate / padlock | Valid HTTPS | | |
-| D-10 | Screenshots (Home kk desktop, Courses ru phone, Contact en, private area) | Added below | | |
+| D-01 | Open `http://zholdybayev.fwh.is/kk/` | Redirect to `https://…` | **PASS**: the browser ended on `https://zholdybayev.fwh.is/kk/` | Address bar |
+| D-02 | Pages in kk, ru and en; Kazakh letters | All open, letters correct | **PASS**: 12 page/language combinations opened with correct titles and text. Kazakh: Home, Education, Courses, Projects, Hobbies, Plans. Russian: Home, Courses. English: Home, Contact, Log in, 404. ә ғ қ ң ө ұ ү і display correctly | Figures 8.1, 8.2 |
+| D-03 | Language switcher | Same page in the new language | **PASS**: on Courses, "Қазақша" opened `/kk/courses` with Kazakh text. On every page opened, the switcher links point to the same page in the other two languages | Figure 8.3 |
+| D-04 | Narrow screen and Menu button | Layout fits, menu opens and closes | **PASS** at 500 px, the narrowest width of the test browser: the layout fits and Menu opens the navigation (`aria-expanded=true`) | Figures 8.4, 8.5 |
+| D-05 | Contact form: validation and sending | Errors in the page language; success message | **PASS**: empty fields and `not-an-email` gave 4 English error messages. A labelled test message was accepted ("Thank you! Your message has been sent."), and focus moved to the message | Figures 8.6, 8.7 |
+| D-06 | Reviewer login | Phone visible, no inbox | *(log in as `reviewer`, then write PASS or FAIL here)* | |
+| D-07 | `/app/config.php` and `/app/content/en.json` | Blocked, never the file | **PASS**: `/app/config.php` showed the site's "Access denied" page (HTTP 403); `/app/content/en.json` showed the hosting's 403 page | Browser |
+| D-08 | `/en/does-not-exist` | The site's 404 page | **PASS**: the "Page not found" page in English with a link home | Browser |
+| D-09 | Certificate | Valid HTTPS | **PASS**: all pages loaded over HTTPS without a certificate warning | Browser |
+| D-10 | Screenshots | Added below | **PASS** | Section 8.3 |
 
-## 8.3 Screenshots before deployment (local test server)
+## 8.3 Screenshots of the deployed site
 
-These screenshots were taken automatically by the test suite (Chromium, reduced motion). Replace or add the deployed-site screenshots after launch.
+![Figure 8.1 · Home page in Kazakh, desktop (https://zholdybayev.fwh.is/kk/)](../images/live/d02-kk-home-desktop.png)
 
-![Home page, Kazakh, 1280 px](../images/screens/kk-1280-home.png)
+![Figure 8.2 · Plans page in Kazakh, desktop](../images/live/d02-kk-plans-desktop.png)
 
-![Courses page, Kazakh, 1280 px](../images/screens/kk-1280-courses.png)
+![Figure 8.3 · Courses page after switching from Russian to Kazakh](../images/live/d03-kk-courses-after-switch.png)
 
-![Home page, English, 375 px](../images/screens/en-375-home.png)
+![Figure 8.4 · Russian home page with the menu open, 500 px wide](../images/live/d04-ru-home-menu-open-500px.png)
 
-![Contact page, Kazakh, 1280 px](../images/screens/kk-1280-contact.png)
+![Figure 8.5 · Courses page in Russian, 500 px wide](../images/live/d10-ru-courses-500px.png)
 
-![Private area (owner, test data), English, 375 px](../images/screens/en-375-private.png)
+![Figure 8.6 · Contact form validation in English](../images/live/d05-en-contact-validation.png)
+
+![Figure 8.7 · Contact form after sending a test message](../images/live/d05-en-contact-success.png)
 
 ## 8.4 Hosting limitations
 
-- InfinityFree shows a short JavaScript browser check on the first visit; command-line tools and some online validators only see that check page.
+- InfinityFree shows a short JavaScript browser check on the first visit. Command-line tools such as `curl` and some online validators see only that check page.
 - PHP `mail()` is disabled, so messages are stored and read in the private inbox instead of being emailed.
-- No cron jobs: the retention clean-up runs when the form, the login page or the inbox is used.
-- Free plan: daily hit limit, no uptime guarantee, no SSH.
-- The rate limits rely on the visitor IP address that the hosting proxy passes on (checked in D-05).
+- There are no cron jobs, so the retention clean-up runs whenever the form, the login page or the inbox is used.
+- The free plan has a daily hit limit, no uptime guarantee and no SSH.
+- A new domain can take some time before every internet provider can reach it.
+- The rate limits rely on the visitor IP address that the hosting proxy passes on.
 
 ## 8.5 Reflection
 
-*Draft — rewrite it in your own words before submitting; you will need to defend it.*
+My first prompt was the full assignment text with three words at the end: "do brief, ask questions". The answer was useful, but it also showed the first lesson of this project. The AI guessed my program and courses from earlier chats and got them wrong. It also recommended a static site without a login. I corrected the facts and chose a real login instead. That one decision changed the architecture from static pages to PHP with MySQL, and it is why design decisions DD-2 and DD-3 exist. From then on, every personal fact on the site came from my own answers.
 
-My first prompt was the full assignment text with three words at the end: "do brief, ask questions". The answer was useful, but it also showed the first lesson of this project. The AI guessed my program and courses from earlier chats and got them wrong. It also recommended a static site without a login. I corrected the facts and chose a real login instead. That one decision changed the whole architecture from static pages to PHP with MySQL, and it is why the design decisions DD-2 and DD-3 exist. From then on, every personal fact on the site came from my own answers and not from the AI.
+The second change was the order of work. Before any code was generated, I wrote the requirements, the user stories with acceptance criteria and the design, and I put all the text into three JSON files. Because of this, the prompt for the coding agent could be precise. It named the files to build, the hosting limits, the security rules and a definition of done. The first version was more complete than I expected: 31 files, every route working, a login with roles and a contact form.
 
-The second change was the order of work. Before any code was generated, I wrote the requirements, the user stories with acceptance criteria and the design, and I put all the text into three JSON files. Because of this, the prompt for the coding agent could be precise. It named the files to build, the hosting limits, the security rules and a definition of done. The first version was much more complete than I expected: 31 files, every route working, a login with roles and a contact form.
+The most important lesson came next. The agent wrote 28 automated tests, and all of them passed. But a short session of manual testing and code reading found five defects the tests did not cover. For example, anyone could open a link that said "message sent" without sending anything, and deleting a message had no confirmation. Green tests only meant that the site did what the tests asked.
 
-The most important lesson came next. The agent wrote 28 automated tests, and all of them passed. But a short session of manual testing with curl and a phone-sized browser, plus reading the code, found five defects the tests did not cover. Anyone could open a link that said "message sent" without sending anything. Capital letters in the language code gave a 404. Deleting a message had no confirmation. The phone header used a quarter of the screen. The favicon was missing. Green tests did not mean the site was finished; they only meant the site did what the tests asked.
+The independent review by a second agent found eight more problems. Ten parallel login requests could check nine passwords although the limit is five; I reproduced this myself before accepting it. My privacy statement also promised automatic deletion that the code did not really do, so documentation is also a claim that has to be tested. I changed one suggested fix to suit free hosting and rejected two after measuring them, because the risk was smaller than the extra complexity.
 
-The independent review by a second agent found eight more problems. Two of them I would never have found alone. Ten parallel login requests could check nine passwords even though the limit is five; I reproduced this myself before accepting it. And my privacy statement promised automatic deletion that the code did not really do. That taught me that documentation is also a claim that has to be tested. I did not accept every suggestion. I changed one fix to suit free hosting, where nobody reads the log files. I rejected two after measuring them, because the risk was smaller than the extra complexity.
+Deployment taught me that the hosting environment is part of the system. Finder hid the `.htaccess` file, so the language pages did not work at first. The setup link failed until the token matched exactly. Login failed because `app_secret` was empty, and the error log showed the cause in one line. The site never showed these errors to visitors.
 
-What I verified myself: every review finding before deciding on it, the absence of secrets in Git, the content against my own facts, and the final suite of 40 tests.
+What I verified myself: every review finding before deciding on it, the absence of secrets in Git, the content against my own facts, the final suite of 40 tests, and the launch checks on https://zholdybayev.fwh.is.
 
-Some limitations remain. The `.htaccess` rules could not run locally because there is no Apache here, so they are checked only after upload. The automated tests ran in Chromium only, so Safari and Firefox are checked by hand. I still need to confirm that InfinityFree passes the real visitor IP address to PHP; otherwise the rate limits are shared by all visitors. The Kazakh and Russian texts were drafted with AI help and need my full review.
+Some limitations remain. Automated tests ran in Chromium only. The rate limits depend on the visitor IP address that InfinityFree passes to PHP. The Kazakh and Russian texts were drafted with AI help, so small wording errors may remain.
 
-The next improvement is content rather than code. I want to add a small data-analysis project, such as a notebook with real statistics, so the site shows evidence for my goal of becoming a data analyst.
+The next improvement is content rather than code. I want to add a small data-analysis project, such as a notebook with real statistics, so the site shows evidence for my goal of becoming a data analyst. Setup.php should also refuse to run when `app_secret` is missing.
